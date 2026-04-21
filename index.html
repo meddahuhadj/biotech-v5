@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BioTechExpert - Jouw Biotechnologie Assistent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f0fdf4;--card:rgba(255,255,255,0.92);
+--bdr:rgba(22,163,74,0.18);--bdr2:rgba(22,163,74,0.5);
+--c1:#16a34a;--c2:#22c55e;--co:#7c3aed;--cg:#16a34a;
+--cp:#8b5cf6;--cr:#ef4444;--cy:#eab308;--cbl:#3b82f6;
+--t1:#14532d;--t2:#15803d;--t3:#16a34a;--td:#86efac;
+--tab-active:#16a34a;--tab-inactive:rgba(22,163,74,0.08);
+--glow:rgba(22,163,74,0.3);--shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+body.dark{
+--bg:#0c1222;--card:rgba(20,30,55,0.92);
+--bdr:rgba(124,58,237,0.18);--bdr2:rgba(124,58,237,0.5);
+--c1:#8b5cf6;--c2:#a78bfa;--co:#22c55e;--cg:#22c55e;
+--cp:#16a34a;--cr:#ef4444;--cy:#eab308;--cbl:#60a5fa;
+--t1:#e2e8f0;--t2:#94a3b8;--t3:#8b5cf6;--td:#64748b;
+--tab-active:#8b5cf6;--tab-inactive:rgba(139,92,246,0.08);
+--glow:rgba(139,92,246,0.3);--shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+body.ocean{
+--bg:#0a1628;--card:rgba(15,30,60,0.92);
+--bdr:rgba(59,130,246,0.18);--bdr2:rgba(59,130,246,0.5);
+--c1:#3b82f6;--c2:#60a5fa;--co:#06b6d4;--cg:#3b82f6;
+--cp:#06b6d4;--cr:#ef4444;--cy:#f59e0b;--cbl:#8b5cf6;
+--t1:#dbeafe;--t2:#93c5fd;--t3:#3b82f6;--td:#60a5fa;
+--tab-active:#3b82f6;--tab-inactive:rgba(59,130,246,0.08);
+--glow:rgba(59,130,246,0.3);--shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+body.sunset{
+--bg:#1a0f0a;--card:rgba(40,20,15,0.92);
+--bdr:rgba(249,115,22,0.18);--bdr2:rgba(249,115,22,0.5);
+--c1:#f97316;--c2:#fb923c;--co:#eab308;--cg:#f97316;
+--cp:#eab308;--cr:#ef4444;--cy:#fbbf24;--cbl:#a855f7;
+--t1:#fed7aa;--t2:#fdba74;--t3:#f97316;--td:#fb923c;
+--tab-active:#f97316;--tab-inactive:rgba(249,115,22,0.08);
+--glow:rgba(249,115,22,0.3);--shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;direction:ltr;text-align:left;line-height:1.7;overflow-x:hidden;transition:background .5s,color .5s}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 15%,rgba(34,197,94,0.07) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(124,58,237,0.05) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(22,163,74,0.06) 0%,transparent 50%);pointer-events:none;z-index:0;transition:background .5s}
+body.dark::before{background:radial-gradient(ellipse at 15% 15%,rgba(139,92,246,0.08) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(34,197,94,0.05) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(139,92,246,0.06) 0%,transparent 50%)}
+body.ocean::before{background:radial-gradient(ellipse at 15% 15%,rgba(59,130,246,0.1) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(6,182,212,0.07) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(59,130,246,0.08) 0%,transparent 50%)}
+body.sunset::before{background:radial-gradient(ellipse at 15% 15%,rgba(249,115,22,0.1) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(234,179,8,0.07) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(249,115,22,0.08) 0%,transparent 50%)}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+
+.wrap{max-width:1340px;margin:0 auto;padding:.75rem 1rem;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;margin-bottom:.75rem;border-bottom:1px solid var(--bdr)}
+.logo-box{display:flex;align-items:center;gap:.75rem}
+.logo{width:52px;height:52px;background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px var(--glow);position:relative;overflow:hidden;animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.15) 50%,transparent 60%);animation:shine 4s infinite}
+@keyframes shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+.logo svg{width:28px;height:28px;color:#fff;position:relative;z-index:1}
+.brand h1{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;line-height:1.1}
+.brand .bio{color:var(--cp)}.brand .tech{color:var(--c1)}
+.brand .sub{color:var(--t3);font-size:.65rem;font-weight:600;margin-top:.1rem}
+.hdr-r{display:flex;align-items:center;gap:.5rem}
+.stat{display:flex;align-items:center;gap:.5rem;background:var(--card);padding:.35rem .85rem;border-radius:9999px;border:1px solid var(--bdr);backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#d1d5db;transition:.3s}
+.dot.on{background:var(--cg);box-shadow:0 0 10px var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.stat span{font-size:.65rem;font-weight:700;color:var(--cg)}
+.hdr-btn{background:var(--card);border:1px solid var(--bdr);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:.3s;position:relative}
+.hdr-btn:hover{transform:scale(1.1);border-color:var(--c1);box-shadow:0 0 12px var(--glow)}
+.xp-bar{height:4px;background:var(--bdr);border-radius:2px;overflow:hidden;width:80px;margin-left:.5rem}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.xp-label{font-size:.55rem;color:var(--td);font-weight:700;white-space:nowrap}
+.level-badge{background:linear-gradient(135deg,var(--co),var(--cp));color:#fff;font-size:.6rem;font-weight:900;padding:.15rem .45rem;border-radius:9999px}
+.subs{display:flex;gap:.5rem;padding:.5rem 0;overflow-x:auto;margin-bottom:.75rem;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.sub-btn{display:flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border:2px solid var(--bdr);border-radius:9999px;background:var(--card);color:var(--t2);font-size:.78rem;font-weight:700;cursor:pointer;transition:.3s;white-space:nowrap;font-family:'Nunito',sans-serif}
+.sub-btn:hover{border-color:var(--c1);transform:translateY(-2px)}
+.sub-btn.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent;box-shadow:0 4px 16px var(--glow)}
+main{flex:1;display:flex;flex-direction:column;gap:.75rem}
+@media(min-width:900px){main{flex-direction:row}}
+.vid-sec{flex:1;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.cam-wrap{position:relative;width:100%;max-width:640px}
+.vid-box{position:relative;width:100%;aspect-ratio:4/3;border-radius:1.2rem;overflow:hidden;border:2px solid var(--bdr);background:linear-gradient(135deg,rgba(22,163,74,.08),rgba(124,58,237,.08));transition:.5s cubic-bezier(.4,0,.2,1)}
+.vid-box.on{border-color:var(--bdr2);box-shadow:0 0 40px var(--glow)}
+.vid-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vid-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--t3);text-align:center;padding:2rem;background:rgba(240,253,244,.92);transition:.4s;backdrop-filter:blur(8px)}
+body.dark .vid-ov,body.ocean .vid-ov,body.sunset .vid-ov{background:rgba(12,18,34,.92)}
+.vid-ov .ico{font-size:3rem;margin-bottom:.75rem;animation:floatIcon 2s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.viz{position:absolute;bottom:.75rem;right:.75rem;width:56px;height:56px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.viz-c{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:.4s;border:1px solid var(--bdr)}
+.viz-c.spk{background:rgba(124,58,237,.25);border-color:var(--co);animation:sp .8s infinite}
+.viz-c.lsn{background:rgba(22,163,74,.25);border-color:var(--cg);box-shadow:0 0 20px var(--glow)}
+@keyframes sp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.viz svg{width:16px;height:16px;color:var(--t2)}
+.btn-area{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 2rem;border:none;border-radius:9999px;font-weight:800;font-size:.85rem;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 24px rgba(0,0,0,.15);position:relative;overflow:hidden;font-family:'Nunito',sans-serif}
+.cbtn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s}
+.cbtn:hover::before{left:100%}
+.cbtn:active{transform:scale(.96)}
+.cbtn.go{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 6px 24px var(--glow)}
+.cbtn.go:hover{box-shadow:0 10px 32px var(--glow);transform:translateY(-2px)}
+.cbtn.stp{background:linear-gradient(135deg,var(--co),var(--cp));color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.4)}
+.cbtn.stp:hover{box-shadow:0 10px 32px rgba(124,58,237,.5);transform:translateY(-2px)}
+.cbtn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.cbtn svg{width:18px;height:18px;flex-shrink:0}
+.smsg{min-height:1.2rem;text-align:center;font-weight:700;font-size:.8rem}
+.smsg.listening{color:var(--cg)}.smsg.speaking{color:var(--co)}.smsg.connecting{color:var(--co)}.smsg.thinking{color:var(--cp)}.smsg.error{color:var(--cr)}
+.rpanel{width:100%;display:flex;flex-direction:column;gap:.75rem}
+@media(min-width:900px){.rpanel{width:400px}}
+.chat-box{background:var(--card);backdrop-filter:blur(16px);border-radius:1.2rem;border:1px solid var(--bdr);padding:.85rem;display:flex;flex-direction:column;gap:.5rem;max-height:400px}
+@media(min-width:900px){.chat-box{max-height:none;flex:1}}
+.chat-hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:.5rem;border-bottom:1px solid var(--bdr)}
+.chat-hdr h3{color:var(--co);font-size:.75rem;font-weight:800}
+.chat-acts{display:flex;gap:.3rem;flex-wrap:wrap}
+.abtn{background:var(--card);border:1px solid var(--bdr);color:var(--t3);border-radius:.6rem;padding:.25rem .5rem;font-size:.62rem;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.2rem;font-family:'Nunito',sans-serif;font-weight:700}
+.abtn:hover{background:rgba(22,163,74,.1);color:var(--c1);border-color:var(--c1)}
+.abtn.del:hover{background:rgba(239,68,68,.1);border-color:var(--cr);color:var(--cr)}
+.abtn svg{width:12px;height:12px}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;min-height:120px}
+.msgs-empty{color:var(--td);text-align:center;padding:1.5rem;font-style:italic;font-size:.82rem}
+.me{display:flex;flex-direction:column;animation:mgi .3s ease}
+@keyframes mgi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.me.u{align-items:flex-start}.me.t{align-items:flex-end}
+.ml{font-size:.55rem;font-weight:800;text-transform:uppercase;color:var(--td);margin-bottom:.1rem;padding:0 .4rem}
+.mb{max-width:85%;padding:.5rem .75rem;border-radius:1rem;font-size:.78rem;line-height:1.7;position:relative}
+.me.u .mb{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-top-left-radius:.2rem}
+.me.t .mb{background:linear-gradient(135deg,var(--co),var(--cp));color:#fff;border-top-right-radius:.2rem}
+.mbc{position:absolute;top:.2rem;right:.2rem;background:rgba(0,0,0,.25);border:none;color:rgba(255,255,255,.5);border-radius:.25rem;padding:.12rem .25rem;cursor:pointer;font-size:.55rem;transition:.2s;opacity:0;display:flex;align-items:center}
+.me:hover .mbc{opacity:1}
+.mbc:hover{background:rgba(0,0,0,.45);color:#fff}
+.mbc svg{width:10px;height:10px}
+.info{background:rgba(22,163,74,.05);border:1px solid var(--bdr);border-radius:.8rem;padding:.75rem}
+.info h3{color:var(--co);font-size:.75rem;font-weight:800;margin-bottom:.5rem}
+.info ul{margin-left:1rem;color:var(--t2);font-size:.72rem;line-height:1.8}
+.info .ct{color:var(--c1);font-weight:800;font-size:.7rem;margin-top:.4rem;margin-bottom:.1rem}
+.tin{width:100%;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--bdr)}
+.tbox{display:flex;gap:.5rem;align-items:flex-end;background:var(--card);border:2px solid var(--bdr);border-radius:1.2rem;padding:.5rem .6rem;transition:.3s;backdrop-filter:blur(12px)}
+.tbox:focus-within{border-color:var(--c1);box-shadow:0 0 20px var(--glow)}
+.tbox textarea{flex:1;border:none;outline:none;background:transparent;color:var(--t1);font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:600;line-height:1.6;resize:none;min-height:2.2rem;max-height:6rem;padding:.35rem .3rem}
+.tbox textarea::placeholder{color:#6b7280;font-weight:400}
+.sbtn{width:42px;height:42px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;flex-shrink:0;box-shadow:0 4px 12px var(--glow)}
+.sbtn:hover{transform:scale(1.08);box-shadow:0 6px 20px var(--glow)}
+.sbtn:active{transform:scale(.95)}
+.sbtn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none}
+.sbtn svg{width:20px;height:20px}
+.hints{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.hchip{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .65rem;background:var(--card);border:1px solid var(--bdr);border-radius:9999px;font-size:.68rem;color:var(--t2);font-weight:700;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif;white-space:nowrap}
+.hchip:hover{background:rgba(22,163,74,.08);border-color:var(--c1);color:var(--c1);transform:translateY(-1px)}
+.hchip .hi{font-size:.85rem}
+.tind{display:flex;align-items:center;gap:.3rem;font-size:.6rem;color:#9ca3af;font-weight:700;margin-top:.3rem;justify-content:center}
+.tind .td{width:5px;height:5px;border-radius:50%;background:var(--cg);animation:pulse 2s infinite}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(22,163,74,.95);color:#fff;padding:.55rem 1.2rem;border-radius:9999px;font-size:.8rem;font-weight:700;z-index:2000;backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 24px rgba(0,0,0,.2);display:flex;align-items:center;gap:.4rem;font-family:'Nunito',sans-serif;border:1px solid rgba(255,255,255,.15)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:var(--cr);background:rgba(220,38,38,.95)}
+.toast.ok{background:rgba(22,163,74,.95)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem;backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.mdlg{background:linear-gradient(160deg,var(--bg),rgba(22,163,74,.05));border:2px solid var(--c1);border-radius:1.2rem;padding:1.5rem;max-width:460px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.3);text-align:center;max-height:90vh;overflow-y:auto}
+.mdlg h2{font-family:'Baloo 2',cursive;color:var(--c1);font-size:1.2rem;margin-bottom:.5rem}
+.mdlg p{color:var(--t2);font-size:.82rem;line-height:1.7;margin-bottom:1rem}
+.mdlg input,.mdlg select,.mdlg textarea{width:100%;padding:.6rem .8rem;background:var(--card);border:2px solid var(--c1);border-radius:.6rem;color:var(--t1);font-size:.82rem;margin-bottom:.8rem;outline:none;font-family:'Nunito',sans-serif}
+.mdlg input:focus,.mdlg select:focus,.mdlg textarea:focus{border-color:var(--c2);box-shadow:0 0 12px var(--glow)}
+.mdlg .dbtn{width:100%;padding:.65rem;border:none;border-radius:.6rem;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:800;font-size:.85rem;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif}
+.mdlg .dbtn:hover{box-shadow:0 4px 16px var(--glow)}
+.mdlg a{color:var(--c1);font-weight:700}
+.mdlg .cancel-btn{width:100%;padding:.55rem;border:2px solid var(--bdr);border-radius:.6rem;background:transparent;color:var(--t2);font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif;margin-top:.3rem}
+.mdlg .cancel-btn:hover{border-color:var(--cr);color:var(--cr)}
+.ld{position:fixed;inset:0;background:rgba(240,253,244,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;z-index:500;backdrop-filter:blur(8px)}
+.ld.show{display:flex}
+.spin{width:44px;height:44px;border:3px solid var(--bdr);border-top-color:var(--c1);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.lt{color:var(--t3);font-size:.85rem;font-weight:700}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:3000;overflow:hidden}
+.cpiece{position:absolute;width:10px;height:10px;border-radius:2px;animation:cfall 1.5s ease forwards}
+@keyframes cfall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.panel-tabs{display:flex;gap:.35rem;margin-bottom:.5rem;flex-wrap:wrap}
+.ptab{padding:.3rem .65rem;border:1px solid var(--bdr);border-radius:9999px;font-size:.65rem;font-weight:700;cursor:pointer;transition:.2s;background:var(--tab-inactive);color:var(--t2);font-family:'Nunito',sans-serif}
+.ptab:hover{border-color:var(--c1)}
+.ptab.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent}
+.panel-section{display:none}
+.panel-section.active{display:block;animation:mgi .3s ease}
+.gloss-search{width:100%;padding:.4rem .6rem;border:1px solid var(--bdr);border-radius:.5rem;font-size:.72rem;font-family:'Nunito',sans-serif;background:transparent;color:var(--t1);outline:none;margin-top:.5rem}
+.gloss-search:focus{border-color:var(--c1)}
+.gloss-item{padding:.4rem .5rem;border-bottom:1px solid var(--bdr);cursor:pointer;transition:.2s;border-radius:.4rem}
+.gloss-item:hover{background:rgba(22,163,74,.06)}
+.gloss-term{font-weight:800;font-size:.72rem;color:var(--c1)}
+.gloss-tag{font-size:.55rem;color:var(--td);font-weight:600;margin-left:.3rem}
+.gloss-def{font-size:.68rem;color:var(--t2);margin-top:.1rem}
+.fc-card{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:1.2rem;border-radius:.8rem;font-size:.88rem;font-weight:700;text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;user-select:none;perspective:600px}
+.fc-card:hover{transform:scale(1.02);box-shadow:0 6px 20px var(--glow)}
+.fc-answer{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);padding:.75rem;border-radius:.8rem;font-size:.78rem;color:var(--t2);margin-top:.5rem;text-align:center}
+.fc-btns{display:flex;justify-content:center;gap:.4rem;margin-top:.5rem}
+.fc-meta{font-size:.65rem;color:var(--td);text-align:center;margin-top:.4rem}
+.res-link{display:flex;align-items:center;gap:.4rem;padding:.4rem .6rem;background:rgba(22,163,74,.05);border-radius:.6rem;text-decoration:none;color:var(--t2);font-size:.7rem;font-weight:700;transition:.2s;border:1px solid var(--bdr);margin-bottom:.3rem}
+.res-link:hover{border-color:var(--c1);color:var(--c1);transform:translateX(3px)}
+.exam-opt{display:block;width:100%;text-align:left;padding:.55rem .75rem;margin-bottom:.35rem;border:2px solid var(--bdr);border-radius:.6rem;background:var(--card);color:var(--t2);font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif}
+.exam-opt:hover{border-color:var(--c1);transform:translateX(3px)}
+.extra-panel{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bdr);border-radius:1.2rem;padding:.85rem}
+.extra-panel h3{font-size:.78rem;font-weight:800;color:var(--t1);margin-bottom:.5rem;display:flex;align-items:center;gap:.3rem}
+.prog{display:flex;flex-direction:column;gap:.75rem}
+.stars{display:flex;gap:.2rem;flex-wrap:wrap;min-height:1.8rem;align-items:center}
+.star{font-size:1.3rem;animation:stp .4s ease;display:inline-block}
+@keyframes stp{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.sc{font-size:.75rem;color:var(--co);font-weight:800;margin-top:.2rem}
+.sc span{font-size:1rem}
+.bads{display:flex;gap:.4rem;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.35rem .5rem;background:rgba(22,163,74,.08);border-radius:.6rem;border:1px solid var(--bdr);font-size:.6rem;color:var(--t2);font-weight:700;transition:.3s}
+.badge.lk{filter:grayscale(1);opacity:.3}
+.badge.ul{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.3);animation:bu .5s ease}
+@keyframes bu{0%{transform:scale(.5);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.chal{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:.8rem;padding:.65rem}
+.chal p{font-size:.72rem;color:var(--t2);margin-bottom:.35rem}
+.chbar{height:8px;background:rgba(124,58,237,.15);border-radius:9999px;overflow:hidden;margin-bottom:.25rem}
+.chfill{height:100%;background:linear-gradient(90deg,var(--co),#a78bfa);border-radius:9999px;transition:width .6s cubic-bezier(.4,0,.2,1);min-width:0}
+.chcnt{font-size:.68rem;color:var(--co);font-weight:800;text-align:center}
+/* Pomodoro */
+.pomodoro{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.pomo-ring{width:120px;height:120px;border-radius:50%;border:4px solid var(--bdr);display:flex;align-items:center;justify-content:center;position:relative}
+.pomo-ring svg{position:absolute;width:120px;height:120px;transform:rotate(-90deg)}
+.pomo-ring svg circle{fill:none;stroke:var(--c1);stroke-width:4;stroke-dasharray:352;stroke-dashoffset:352;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.pomo-time{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:800;color:var(--t1)}
+.pomo-label{font-size:.7rem;color:var(--td);font-weight:700}
+.pomo-btns{display:flex;gap:.4rem}
+.pomo-btn{padding:.35rem .8rem;border:2px solid var(--bdr);border-radius:9999px;background:var(--card);color:var(--t2);font-size:.7rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif}
+.pomo-btn:hover{border-color:var(--c1);color:var(--c1)}
+.pomo-btn.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent}
+.pomo-stats{font-size:.65rem;color:var(--td);font-weight:600;text-align:center}
+/* Notes */
+.notes-area{width:100%;min-height:120px;padding:.6rem;border:1px solid var(--bdr);border-radius:.8rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--t1);background:transparent;outline:none;resize:vertical;line-height:1.6}
+.notes-area:focus{border-color:var(--c1);box-shadow:0 0 12px var(--glow)}
+.notes-actions{display:flex;gap:.3rem;margin-top:.4rem}
+/* Compare */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.compare-card{padding:.6rem;border:1px solid var(--bdr);border-radius:.8rem;background:rgba(22,163,74,.03)}
+.compare-card h4{font-size:.72rem;font-weight:800;color:var(--c1);margin-bottom:.3rem}
+.compare-card ul{margin-left:.8rem;font-size:.68rem;color:var(--t2);line-height:1.7}
+/* Timer bar */
+.session-timer{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--td);font-weight:600;display:flex;align-items:center;gap:.3rem}
+.session-timer .dot-live{width:6px;height:6px;border-radius:50%;background:var(--cr);animation:pulse 1s infinite}
+/* Equations */
+.eq-block{background:rgba(124,58,237,.05);border:1px solid rgba(124,58,237,.15);border-radius:.6rem;padding:.6rem;margin:.4rem 0;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--co);text-align:center;overflow-x:auto}
+/* Protocol */
+.proto-step{display:flex;gap:.5rem;padding:.5rem;border-bottom:1px solid var(--bdr)}
+.proto-num{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0}
+.proto-text{font-size:.72rem;color:var(--t2);line-height:1.5}
+.proto-text strong{color:var(--t1)}
+/* Stats chart */
+.stat-bar{display:flex;align-items:center;gap:.4rem;margin:.3rem 0}
+.stat-label{font-size:.65rem;color:var(--t2);font-weight:700;width:80px;text-align:right}
+.stat-track{flex:1;height:8px;background:var(--bdr);border-radius:4px;overflow:hidden}
+.stat-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.stat-val{font-size:.65rem;color:var(--td);font-weight:800;width:30px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(22,163,74,.25);border-radius:2px}
+@media(max-width:899px){
+.cam-wrap{max-width:100%}.brand h1{font-size:1.15rem}.stat{padding:.25rem .55rem}.hdr-r{flex-wrap:wrap;justify-content:flex-end;gap:.3rem}.wrap{padding:.5rem .75rem}.sub-btn{padding:.35rem .7rem;font-size:.72rem}.chat-box{max-height:300px}.tbox{padding:.4rem .5rem}.tbox textarea{font-size:.82rem}.sbtn{width:38px;height:38px}.sbtn svg{width:18px;height:18px}.rpanel{width:100%}.compare-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo-box">
+<div class="logo">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+</div>
+<div class="brand">
+<h1><span class="bio">Bio</span><span class="tech">Tech</span>Expert</h1>
+<p class="sub">Jouw virtuele biotech assistent</p>
+</div>
+</div>
+<div class="hdr-r">
+<span class="level-badge" id="lvlBadge">Nv. 1</span>
+<div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+<span class="xp-label" id="xpLabel">0 / 100 XP</span>
+<div class="stat">
+<div class="dot" id="dot"></div>
+<span id="stxt">KLAAR</span>
+</div>
+<div class="session-timer" id="sessionTimer" style="display:none"><span class="dot-live"></span><span id="sessTime">00:00</span></div>
+<button class="hdr-btn" id="themeBtn" title="Thème">🌙</button>
+<button class="hdr-btn" id="themeCycle" title="Changer style">🎨</button>
+</div>
+</header>
+
+<div class="subs" id="subs">
+<button class="sub-btn on" data-s="all"><span>📚</span><span>Alle</span></button>
+<button class="sub-btn" data-s="moleculair"><span>🧬</span><span>Mol. bio</span></button>
+<button class="sub-btn" data-s="genetica"><span>🔬</span><span>Genetica</span></button>
+<button class="sub-btn" data-s="celbio"><span>🧪</span><span>Celbio</span></button>
+<button class="sub-btn" data-s="microbio"><span>🦠</span><span>Microbio</span></button>
+<button class="sub-btn" data-s="biochemie"><span>⚗️</span><span>Biochemie</span></button>
+<button class="sub-btn" data-s="bioinformatica"><span>💻</span><span>Bioinfo</span></button>
+<button class="sub-btn" data-s="toepassingen"><span>🚀</span><span>Toepassingen</span></button>
+</div>
+
+<main>
+<div class="vid-sec">
+<div class="cam-wrap">
+<div class="vid-box" id="vbox">
+<video id="vid" autoplay playsinline muted></video>
+<div class="vid-ov" id="vov">
+<div class="ico">🧬</div>
+<p>Druk op de knop hieronder om te beginnen</p>
+<p style="margin-top:.5rem;font-size:.75rem;color:#6b7280">Of typ je vraag rechtsonder 👇</p>
+</div>
+<div class="viz">
+<div class="viz-c" id="vizc">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+</div>
+</div>
+<div class="btn-area">
+<button id="cbtn" class="cbtn go">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+<span id="btxt">Start sessie</span>
+</button>
+</div>
+<canvas id="cvs" style="display:none"></canvas>
+</div>
+</div>
+<div class="smsg" id="smsg"></div>
+<div class="tin">
+<div class="tbox">
+<textarea id="tin" placeholder="🧬 Typ je biotech vraag hier... bijv. Wat is CRISPR?" rows="1"></textarea>
+<button class="sbtn" id="sbtn" title="Verstuur">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+</button>
+</div>
+<div class="hints" id="hints">
+<span class="hchip" data-t="Leg uit wat DNA is"><span class="hi">🧬</span><span>DNA</span></span>
+<span class="hchip" data-t="Wat is CRISPR-Cas9?"><span class="hi">✂️</span><span>CRISPR</span></span>
+<span class="hchip" data-t="Hoe werkt PCR?"><span class="hi">🔬</span><span>PCR</span></span>
+<span class="hchip" data-t="Wat is een mRNA vaccin?"><span class="hi">💉</span><span>mRNA</span></span>
+<span class="hchip" data-t="Leg celdeling uit"><span class="hi">🧫</span><span>Celdeling</span></span>
+<span class="hchip" data-t="Wat is synthetische biologie?"><span class="hi">🏗️</span><span>Synthetisch</span></span>
+<span class="hchip" data-t="Hoe werken antibiotica?"><span class="hi">💊</span><span>Antibiotica</span></span>
+<span class="hchip" data-t="Wat is bio-informatica?"><span class="hi">🖥️</span><span>Bioinfo</span></span>
+</div>
+<div class="tind"><span class="td"></span><span>Je kan typen of praten met de biotech expert</span></div>
+</div>
+</div>
+
+<div class="rpanel">
+<div class="chat-box">
+<div class="chat-hdr">
+<h3>💬 Gesprek</h3>
+<div class="chat-acts">
+<button class="abtn" onclick="copyAll()" title="Kopieer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
+<button class="abtn del" onclick="delAll()" title="Wis"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+<button class="abtn" onclick="exportPDF()" title="PDF"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></button>
+<button class="abtn" onclick="startExam()" title="Examen"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></button>
+</div>
+</div>
+<div class="msgs" id="msgs">
+<div class="msgs-empty">Het gesprek verschijnt hier...</div>
+<div class="info"><h3>📋 Onderwerpen</h3><p class="ct">🧬 Moleculaire Biologie</p><ul><li>DNA, RNA en eiwitten</li><li>Genexpressie en regulatie</li><li>Enzymen en metabolisme</li></ul><p class="ct">🔬 Genetica</p><ul><li>Mendeliaanse overerving</li><li>Mutaties en variatie</li><li>Genetische manipulatie</li></ul><p class="ct">🧪 Celbiologie</p><ul><li>Celstructuur en organellen</li><li>Celdeling en celcyclus</li><li>Signaaltransductie</li></ul><p class="ct">🦠 Microbiologie</p><ul><li>Bacteriën, virussen, schimmels</li><li>Immunologie</li></ul><p class="ct">⚗️ Biochemie</p><ul><li>Koolhydraten, vetten, eiwitten</li><li>Enzymkinetiek</li></ul><p class="ct">💻 Bio-informatica</p><ul><li>Sequentie-analyse</li></ul><p class="ct">🚀 Toepassingen</p><ul><li>Recombinant DNA, gentherapie</li><li>CRISPR en vaccins</li></ul></div>
+</div>
+</div>
+
+<div class="extra-panel">
+<div class="panel-tabs">
+<button class="ptab on" data-panel="progress">📊</button>
+<button class="ptab" data-panel="glossary">📖</button>
+<button class="ptab" data-panel="flashcards">🃏</button>
+<button class="ptab" data-panel="pomodoro">⏱️</button>
+<button class="ptab" data-panel="notes">📝</button>
+<button class="ptab" data-panel="compare">⚖️</button>
+<button class="ptab" data-panel="protocols">🧫</button>
+<button class="ptab" data-panel="resources">📚</button>
+</div>
+
+<div class="panel-section active" id="panel-progress">
+<div class="prog">
+<div><h3>⭐ Jouw kennispunten</h3><div class="stars" id="starbox"></div><p class="sc">Jij hebt <span id="scnt">0</span> punten!</p></div>
+<div style="margin-top:.3rem"><h3>📊 Voortgang per onderwerp</h3>
+<div class="stat-bar"><span class="stat-label">Mol. Bio</span><div class="stat-track"><div class="stat-fill" id="sb-moleculair" style="width:0%;background:linear-gradient(90deg,#16a34a,#22c55e)"></div></div><span class="stat-val" id="sv-moleculair">0</span></div>
+<div class="stat-bar"><span class="stat-label">Genetica</span><div class="stat-track"><div class="stat-fill" id="sb-genetica" style="width:0%;background:linear-gradient(90deg,#7c3aed,#8b5cf6)"></div></div><span class="stat-val" id="sv-genetica">0</span></div>
+<div class="stat-bar"><span class="stat-label">Celbio</span><div class="stat-track"><div class="stat-fill" id="sb-celbio" style="width:0%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div></div><span class="stat-val" id="sv-celbio">0</span></div>
+<div class="stat-bar"><span class="stat-label">Microbio</span><div class="stat-track"><div class="stat-fill" id="sb-microbio" style="width:0%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div><span class="stat-val" id="sv-microbio">0</span></div>
+<div class="stat-bar"><span class="stat-label">Biochemie</span><div class="stat-track"><div class="stat-fill" id="sb-biochemie" style="width:0%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><span class="stat-val" id="sv-biochemie">0</span></div>
+<div class="stat-bar"><span class="stat-label">Bioinfo</span><div class="stat-track"><div class="stat-fill" id="sb-bioinformatica" style="width:0%;background:linear-gradient(90deg,#06b6d4,#22d3ee)"></div></div><span class="stat-val" id="sv-bioinformatica">0</span></div>
+<div class="stat-bar"><span class="stat-label">Toepassingen</span><div class="stat-track"><div class="stat-fill" id="sb-toepassingen" style="width:0%;background:linear-gradient(90deg,#ec4899,#f472b6)"></div></div><span class="stat-val" id="sv-toepassingen">0</span></div>
+</div>
+<div style="margin-top:.3rem"><h3>🏆 Jouw badges</h3><div class="bads" id="badbox"></div></div>
+<div class="chal" style="margin-top:.5rem"><h3 style="font-size:.78rem;font-weight:800;color:var(--t1);margin-bottom:.3rem">🎯 Leeruitdaging</h3><p id="chtxt">Verdien 5 punten</p><div class="chbar"><div class="chfill" id="chfill" style="width:0%"></div></div><p class="chcnt"><span id="chd">0</span> / <span id="cht">5</span></p></div>
+</div>
+</div>
+
+<div class="panel-section" id="panel-glossary">
+<h3>📖 Biotechnologie Glossaire</h3>
+<input type="text" class="gloss-search" id="glossSearch" placeholder="🔍 Rechercher un terme...">
+<div id="glossList" style="max-height:320px;overflow-y:auto;margin-top:.5rem"></div>
+</div>
+
+<div class="panel-section" id="panel-flashcards">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>🃏 Flashcards</h3><button class="abtn" id="addFC">+ Ajouter</button></div>
+<div id="fcContainer" style="margin-top:.5rem"></div>
+<div id="fcQuiz" style="display:none;margin-top:.5rem">
+<div class="fc-card" id="fcQuestion">Cliquez pour commencer</div>
+<div class="fc-answer" id="fcAnswer" style="display:none"></div>
+<div class="fc-btns" id="fcBtns" style="display:none">
+<button class="abtn fc-rate" data-r="1" style="background:rgba(239,68,68,.1);color:var(--cr);border-color:var(--cr)">😕 Non</button>
+<button class="abtn fc-rate" data-r="3" style="background:rgba(234,179,8,.1);color:var(--cy);border-color:var(--cy)">🤔 Presque</button>
+<button class="abtn fc-rate" data-r="5" style="background:rgba(22,163,74,.1);color:var(--c1);border-color:var(--c1)">😊 Oui!</button>
+</div>
+<div class="fc-meta" id="fcMeta"></div>
+</div>
+</div>
+
+<div class="panel-section" id="panel-pomodoro">
+<h3>⏱️ Pomodoro Timer</h3>
+<div class="pomodoro">
+<div class="pomo-ring">
+<svg><circle id="pomoCircle" cx="60" cy="60" r="56"/></svg>
+<div style="text-align:center"><div class="pomo-time" id="pomoTime">25:00</div><div class="pomo-label" id="pomoLabel">Focus</div></div>
+</div>
+<div class="pomo-btns">
+<button class="pomo-btn on" data-p="25" onclick="setPomo(25,this)">25m</button>
+<button class="pomo-btn" data-p="15" onclick="setPomo(15,this)">15m</button>
+<button class="pomo-btn" data-p="5" onclick="setPomo(5,this)">5m</button>
+<button class="pomo-btn" id="pomoStart" onclick="togglePomo()">▶ Start</button>
+</div>
+<div class="pomo-stats" id="pomoStats">Sessions: 0 | Temps total: 0min</div>
+</div>
+</div>
+
+<div class="panel-section" id="panel-notes">
+<h3>📝 Notes de cours</h3>
+<textarea class="notes-area" id="notesArea" placeholder="Prenez vos notes ici... Elles sont sauvegardées automatiquement."></textarea>
+<div class="notes-actions">
+<button class="abtn" onclick="saveNotes()">💾 Sauvegarder</button>
+<button class="abtn" onclick="clearNotes()">🗑️ Effacer</button>
+<button class="abtn" onclick="exportNotes()">📋 Copier</button>
+<span style="font-size:.6rem;color:var(--td);font-weight:600;margin-left:auto" id="notesStatus">Auto-sauvegarde</span>
+</div>
+</div>
+
+<div class="panel-section" id="panel-compare">
+<h3>⚖️ Comparer des concepts</h3>
+<div style="margin-bottom:.5rem">
+<select id="compareSelect" style="width:100%;padding:.4rem .6rem;border:1px solid var(--bdr);border-radius:.5rem;font-size:.72rem;font-family:'Nunito',sans-serif;background:var(--card);color:var(--t1);outline:none">
+<option value="">Choisir une comparaison...</option>
+<option value="adn_arn">ADN vs ARN</option>
+<option value="mitose_meiose">Mitose vs Méiose</option>
+<option value="proc_euk">Procaryotes vs Eucaryotes</option>
+<option value="trans_trad">Transcription vs Traduction</option>
+<option value="crispr_talen">CRISPR vs TALEN</option>
+<option value="humoral_cell">Immunité humorale vs cellulaire</option>
+</select>
+</div>
+<div id="compareResult"></div>
+</div>
+
+<div class="panel-section" id="panel-protocols">
+<h3>🧫 Protocoles de laboratoire</h3>
+<div style="margin-bottom:.5rem">
+<select id="protoSelect" style="width:100%;padding:.4rem .6rem;border:1px solid var(--bdr);border-radius:.5rem;font-size:.72rem;font-family:'Nunito',sans-serif;background:var(--card);color:var(--t1);outline:none">
+<option value="">Choisir un protocole...</option>
+<option value="pcr">PCR (Polymerase Chain Reaction)</option>
+<option value="electrophorese">Électrophorèse sur gel</option>
+<option value="transformation">Transformation bactérienne</option>
+<option value="extraction_arn">Extraction d'ARN</option>
+<option value="western_blot">Western Blot</option>
+<option value="crispr_protocol">Édition CRISPR-Cas9</option>
+</select>
+</div>
+<div id="protoResult"></div>
+</div>
+
+<div class="panel-section" id="panel-resources">
+<h3>📚 Ressources utiles</h3>
+<div style="margin-top:.3rem">
+<a class="res-link" href="https://www.ncbi.nlm.nih.gov/" target="_blank"><span>🧬</span> NCBI - Bases de données génomiques</a>
+<a class="res-link" href="https://www.uniprot.org/" target="_blank"><span>🔬</span> UniProt - Base de protéines</a>
+<a class="res-link" href="https://www.rcsb.org/" target="_blank"><span>🧪</span> PDB - Structures 3D des protéines</a>
+<a class="res-link" href="https://blast.ncbi.nlm.nih.gov/" target="_blank"><span>🔍</span> BLAST - Recherche de séquences</a>
+<a class="res-link" href="https://www.addgene.org/" target="_blank"><span>📦</span> Addgene - Plasmides et vecteurs</a>
+<a class="res-link" href="https://www.ensembl.org/" target="_blank"><span>🗺️</span> Ensembl - Génomique comparative</a>
+<a class="res-link" href="https://www.kegg.jp/" target="_blank"><span>🛤️</span> KEGG - Voies métaboliques</a>
+<a class="res-link" href="https://www.ebi.ac.uk/" target="_blank"><span>🇪🇺</span> EBI - Institut européen de bioinfo</a>
+<a class="res-link" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank"><span>📄</span> PubMed - Articles scientifiques</a>
+<a class="res-link" href="https://www.bio-rad.com/" target="_blank"><span>🔧</span> Bio-Rad - Outils de laboratoire</a>
+<a class="res-link" href="https://www.nature.com/subjects/synthetic-biology" target="_blank"><span>🏗️</span> Nature - Biologie synthétique</a>
+<a class="res-link" href="https://www.phagesdb.org/" target="_blank"><span>🦠</span> PhagesDB - Base de données de phages</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+<div class="mdlg">
+<h2>🔑 API-sleutel nodig</h2>
+<p>Voer je Gemini API-sleutel in. Je kan er een krijgen op <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a>.</p>
+<input type="password" id="apiIn" placeholder="Voer je API-sleutel hier in...">
+<button id="apiBtn" class="dbtn">💾 Opslaan en starten</button>
+</div>
+</div>
+
+<div class="modal" id="examModal">
+<div class="mdlg" style="max-width:520px;text-align:left">
+<h2 style="text-align:center">📝 Mode Examen</h2>
+<div id="examContent"></div>
+<div id="examResult" style="display:none;margin-top:1rem;text-align:center"></div>
+</div>
+</div>
+
+<div class="ld" id="ld">
+<div class="spin"></div>
+<div class="lt" id="ltxt">Even laden...</div>
+</div>
+
+<div class="conf" id="confbox"></div>
+
+<script>
+(function(){
+"use strict";
+
+var S={status:'IDLE',sess:null,stream:null,actxIn:null,actxOut:null,nextT:0,srcs:new Set(),fint:null,cin:'',cout:'',trans:[],key:localStorage.getItem('btx_key'),ai:null,closing:false,txtMode:false,subj:'all',sa:{moleculair:0,genetica:0,celbio:0,microbio:0,biochemie:0,bioinformatica:0,toepassingen:0},stars:0,badges:[],xp:0,sessStart:null,sessInterval:null,pomoTime:25*60,pomoLeft:25*60,pomoRunning:false,pomoInterval:null,pomoSessions:0,pomoTotal:0};
+
+var E={};
+function $(id){return document.getElementById(id)}
+E.dot=$('dot');E.stxt=$('stxt');E.smsg=$('smsg');E.vid=$('vid');E.cvs=$('cvs');
+E.vbox=$('vbox');E.vov=$('vov');E.vizc=$('vizc');E.msgs=$('msgs');
+E.cbtn=$('cbtn');E.btxt=$('btxt');E.modal=$('modal');E.apiIn=$('apiIn');
+E.apiBtn=$('apiBtn');E.toast=$('toast');E.ld=$('ld');E.ltxt=$('ltxt');
+E.starbox=$('starbox');E.scnt=$('scnt');E.badbox=$('badbox');
+E.chfill=$('chfill');E.chd=$('chd');E.tin=$('tin');E.sbtn=$('sbtn');
+E.hints=$('hints');E.confbox=$('confbox');
+
+var tt;
+function toast(m,t){clearTimeout(tt);E.toast.textContent=m;E.toast.className='toast'+(t==='e'?' err':t==='s'?' ok':'');requestAnimationFrame(function(){E.toast.classList.add('show')});tt=setTimeout(function(){E.toast.classList.remove('show')},3000)}
+function showL(m){E.ltxt.textContent=m||'Even laden...';E.ld.classList.add('show')}
+function hideL(){E.ld.classList.remove('show')}
+
+function confetti(){
+var c=['#16a34a','#22c55e','#7c3aed','#8b5cf6','#ec4899','#3b82f6','#eab308','#f97316'];
+E.confbox.innerHTML='';
+for(var i=0;i<40;i++){var d=document.createElement('div');d.className='cpiece';d.style.left=Math.random()*100+'%';d.style.top='-10px';d.style.background=c[Math.floor(Math.random()*c.length)];d.style.animationDelay=Math.random()*.5+'s';d.style.animationDuration=(1+Math.random())+'s';d.style.width=(6+Math.random()*8)+'px';d.style.height=(6+Math.random()*8)+'px';d.style.borderRadius=Math.random()>.5?'50%':'2px';E.confbox.appendChild(d)}
+setTimeout(function(){E.confbox.innerHTML=''},2500)
+}
+
+function addXP(amt){S.xp+=(amt||10);updXP()}
+function updXP(){
+var levels=[0,100,250,500,900,1500,2500,4000,6000,10000,15000];
+var lvl=1;
+for(var i=1;i<levels.length;i++){if(S.xp>=levels[i])lvl=i+1;else break}
+var prev=levels[lvl-1]||0;var next=levels[lvl]||levels[levels.length-1]+5000;
+var pct=Math.min(100,((S.xp-prev)/(next-prev))*100);
+$('lvlBadge').textContent='Nv. '+lvl;
+$('xpFill').style.width=pct+'%';
+$('xpLabel').textContent=S.xp+' / '+next+' XP';
+}
+
+function addStar(){S.stars++;addXP(15);updStars();chkBad();updChal();updSubjectBars();saveR()}
+function updStars(){
+var h='';var n=Math.min(S.stars,20);
+for(var i=0;i<n;i++)h+='<span class="star">⭐</span>';
+if(S.stars>20)h+='<span style="font-size:.8rem;color:var(--co);font-weight:800;margin-left:.3rem">+ '+(S.stars-20)+'</span>';
+if(!S.stars)h='<span style="font-size:.75rem;color:#9ca3af">Begin een gesprek om punten te verdienen! 🚀</span>';
+E.starbox.innerHTML=h;E.scnt.textContent=S.stars
+}
+function updSubjectBars(){
+var keys=Object.keys(S.sa);var max=10;
+keys.forEach(function(k){
+var v=S.sa[k]||0;var pct=Math.min(100,(v/max)*100);
+var bar=$('sb-'+k);var val=$('sv-'+k);
+if(bar)bar.style.width=pct+'%';
+if(val)val.textContent=v;
+})
+}
+function chkBad(){
+var d=[{id:'s1',i:'🌱',n:'Eerste stap',c:function(){return S.stars>=1}},{id:'s5',i:'🌟',n:'5 punten',c:function(){return S.stars>=5}},{id:'s10',i:'🔥',n:'10 punten',c:function(){return S.stars>=10}},{id:'s20',i:'💎',n:'20 punten',c:function(){return S.stars>=20}},{id:'s50',i:'🏆',n:'50 punten',c:function(){return S.stars>=50}},{id:'gn',i:'🧬',n:'Genetisch expert',c:function(){return S.sa.genetica>=3}},{id:'mol',i:'⚗️',n:'Moleculair meester',c:function(){return S.sa.moleculair>=3}},{id:'cel',i:'🧪',n:'Celbioloog',c:function(){return S.sa.celbio>=3}},{id:'mic',i:'🦠',n:'Microbio pro',c:function(){return S.sa.microbio>=3}},{id:'bio',i:'🔬',n:'Biochemicus',c:function(){return S.sa.biochemie>=3}},{id:'info',i:'💻',n:'Bioinformaticus',c:function(){return S.sa.bioinformatica>=3}},{id:'app',i:'🚀',n:'Innovator',c:function(){return S.sa.toepassingen>=3}},{id:'ss',i:'👑',n:'Super onderzoeker',c:function(){return S.stars>=50}},{id:'pomo1',i:'🍅',n:'Pomodoro master',c:function(){return S.pomoSessions>=3}},{id:'exam1',i:'📝',n:'Examen geslaagd',c:function(){return(S._examPass||0)>=1}},{id:'allsub',i:'🌈',n:'Alle onderwerpen',c:function(){return Object.keys(S.sa).every(function(k){return S.sa[k]>=1})}}];
+var nb=false;
+d.forEach(function(b){if(S.badges.indexOf(b.id)===-1&&b.c()){S.badges.push(b.id);nb=true;toast('🏆 Badge "'+b.n+'" verdiend!','s')}});
+if(nb)confetti();
+E.badbox.innerHTML=d.map(function(b){var u=S.badges.indexOf(b.id)!==-1;return'<div class="badge '+(u?'ul':'lk')+'"><span>'+b.i+'</span><span>'+b.n+'</span></div>'}).join('')
+}
+function updChal(){var t=5,p=Math.min(S.stars,t);E.chfill.style.width=(p/t*100)+'%';E.chd.textContent=p}
+function saveR(){localStorage.setItem('btx_rw',JSON.stringify({stars:S.stars,badges:S.badges,sa:S.sa,xp:S.xp,pomoSessions:S.pomoSessions,pomoTotal:S.pomoTotal,_examPass:S._examPass||0}))}
+function loadR(){try{var d=JSON.parse(localStorage.getItem('btx_rw'));if(d){S.stars=d.stars||0;S.badges=d.badges||[];S.sa=d.sa||{moleculair:0,genetica:0,celbio:0,microbio:0,biochemie:0,bioinformatica:0,toepassingen:0};S.xp=d.xp||0;S.pomoSessions=d.pomoSessions||0;S.pomoTotal=d.pomoTotal||0;S._examPass=d._examPass||0}}catch(e){}updStars();chkBad();updChal();updXP();updSubjectBars()}
+
+/* Themes */
+var themes=['','dark','ocean','sunset'];
+var themeIdx=themes.indexOf(localStorage.getItem('btx_theme')||'');
+if(themeIdx<0)themeIdx=0;
+function applyTheme(){document.body.className=themes[themeIdx];$('themeBtn').textContent=themes[themeIdx]?'☀️':'🌙';localStorage.setItem('btx_theme',themes[themeIdx])}
+applyTheme();
+$('themeBtn').addEventListener('click',function(){themeIdx=themeIdx===0?1:0;applyTheme()});
+$('themeCycle').addEventListener('click',function(){themeIdx=(themeIdx+1)%themes.length;applyTheme();toast('🎨 Thème: '+(themes[themeIdx]||'défaut'))});
+
+/* Panel tabs */
+document.querySelectorAll('.ptab').forEach(function(b){
+b.addEventListener('click',function(){
+var p=this.dataset.panel;
+document.querySelectorAll('.ptab').forEach(function(x){x.classList.remove('on')});
+document.querySelectorAll('.panel-section').forEach(function(x){x.classList.remove('active')});
+this.classList.add('on');
+var el=$('panel-'+p);if(el)el.classList.add('active');
+})
+});
+
+/* Subject buttons */
+document.querySelectorAll('.sub-btn').forEach(function(b){b.addEventListener('click',function(){S.subj=this.dataset.s;document.querySelectorAll('.sub-btn').forEach(function(x){x.classList.remove('on')});this.classList.add('on');var n={all:'Alle onderwerpen',moleculair:'Moleculaire Biologie',genetica:'Genetica',celbio:'Celbiologie',microbio:'Microbiologie',biochemie:'Biochemie',bioinformatica:'Bio-informatica',toepassingen:'Toepassingen'};toast('📚 '+n[S.subj])})});
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function updMsgs(){
+if(!S.trans.length){E.msgs.innerHTML='<div class="msgs-empty">Het gesprek verschijnt hier...</div><div class="info"><h3>📋 Onderwerpen</h3><p class="ct">🧬 Moleculaire Biologie</p><ul><li>DNA, RNA en eiwitten</li><li>Genexpressie en regulatie</li></ul><p class="ct">🔬 Genetica</p><ul><li>Mendeliaanse overerving</li><li>Mutaties en variatie</li></ul><p class="ct">🧪 Celbiologie</p><ul><li>Celstructuur en organellen</li><li>Celdeling en celcyclus</li></ul><p class="ct">🦠 Microbiologie</p><ul><li>Bacteriën, virussen, schimmels</li><li>Immunologie</li></ul><p class="ct">⚗️ Biochemie</p><ul><li>Koolhydraten, vetten, eiwitten</li><li>Enzymkinetiek</li></ul><p class="ct">💻 Bio-informatica</p><ul><li>Sequentie-analyse</li></ul><p class="ct">🚀 Toepassingen</p><ul><li>Recombinant DNA, gentherapie</li><li>CRISPR en vaccins</li></ul></div>';return}
+var h='';
+S.trans.forEach(function(e){
+var lb=e.role==='u'?'👤 Jij':'🧬 BioTechExpert';
+var ic=e.mode==='t'?' 💬':e.mode==='v'?' 🎤':'';
+h+='<div class="me '+(e.role==='u'?'u':'t')+'"><div class="ml">'+lb+ic+'</div><div class="mb">'+esc(e.text)+'<button class="mbc" data-t="'+encodeURIComponent(e.text)+'" title="Kopieer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div></div>'
+});
+E.msgs.innerHTML=h;
+E.msgs.querySelectorAll('.mbc').forEach(function(b){b.addEventListener('click',function(){copy1(decodeURIComponent(this.dataset.t),this)})});
+E.msgs.scrollTop=E.msgs.scrollHeight
+}
+
+function fcopy(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Gekopieerd! 📋','s')}catch(e){toast('Kopiëren mislukt','e')}document.body.removeChild(a)}
+window.copyAll=function(){if(!S.trans.length){toast('Geen gesprek','e');return}var l=['🧬 BioTechExpert - Gespreksexport','Datum: '+new Date().toLocaleString('nl-BE'),''];S.trans.forEach(function(e){l.push((e.role==='u'?'👤 Jij':'🧬 BioTechExpert')+':');l.push(e.text);l.push('')});var t=l.join('\n');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Gesprek gekopieerd! 📋','s')}).catch(function(){fcopy(t)});else fcopy(t)};
+window.delAll=function(){if(!S.trans.length){toast('Geen gesprek','e');return}S.trans=[];S.cin='';S.cout='';updMsgs();toast('Gesprek gewist 🗑️')};
+function copy1(t,b){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Bericht gekopieerd! 📋','s')}).catch(function(){fcopy(t)});else fcopy(t)}
+
+/* PDF Export */
+window.exportPDF=function(){
+if(!S.trans.length){toast('Aucun contenu à exporter','e');return}
+var w=window.open('','_blank');
+var css='body{font-family:Arial,sans-serif;padding:2rem;max-width:800px;margin:0 auto;color:#1a1a1a}h1{color:#16a34a;border-bottom:2px solid #16a34a;padding-bottom:.5rem}.msg{padding:.75rem;margin:.5rem 0;border-radius:.5rem}.user{background:#dcfce7;border-left:4px solid #16a34a}.assistant{background:#ede9fe;border-left:4px solid #7c3aed}.label{font-weight:bold;font-size:.85rem;margin-bottom:.25rem}.meta{color:#6b7280;font-size:.8rem;text-align:center;margin-top:2rem;border-top:1px solid #e5e7eb;padding-top:1rem}';
+var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BioTechExpert - Notes</title><style>'+css+'</style></head><body><h1>🧬 BioTechExpert - Notes de cours</h1><p style="color:#6b7280">Exporté le: '+new Date().toLocaleString('nl-BE')+'</p><hr>';
+S.trans.forEach(function(m){html+='<div class="msg '+(m.role==='u'?'user':'assistant')+'"><div class="label">'+(m.role==='u'?'👤 Vous':'🧬 BioTechExpert')+'</div><div>'+m.text.replace(/\n/g,'<br>')+'</div></div>'});
+html+='<div class="meta">Généré par BioTechExpert</div></body></html>';
+w.document.write(html);w.document.close();setTimeout(function(){w.print()},500);
+};
+
+/* Exam Mode */
+var examBank=[
+{q:'Quel est le rôle de l\'ARN polymérase?',choices:['Copier l\'ADN','Transcrire l\'ADN en ARN','Traduire l\'ARN en protéine','Réparer l\'ADN'],a:1},
+{q:'Combien de chromosomes a une cellule humaine diploïde?',choices:['23','44','46','48'],a:2},
+{q:'Qu\'est-ce que CRISPR-Cas9?',choices:['Un virus','Un enzyme de restriction','Un outil d\'édition génomique','Un type d\'ARN'],a:2},
+{q:'Où se produit la respiration cellulaire?',choices:['Noyau','Mitochondrie','Ribosome','Réticulum'],a:1},
+{q:'Complémentaire de ATCG?',choices:['TAGC','UAGC','GCTA','CGAT'],a:0},
+{q:'Que signifie PCR?',choices:['Protein Chain Reaction','Polymerase Chain Reaction','Peptide Chain Reaction','Plasmid Copy Reaction'],a:1},
+{q:'Rôle des ribosomes?',choices:['Production d\'ATP','Synthèse protéique','Réplication ADN','Transport lipides'],a:1},
+{q:'Qu\'est-ce qu\'un plasmide?',choices:['Un organite','Un ARN circulaire','Un ADN circulaire extrachromosomique','Une protéine'],a:2},
+{q:'La meiose produit combien de cellules?',choices:['2','3','4','8'],a:2},
+{q:'Dogme central de la biologie moléculaire?',choices:['ADN→ARN→Protéine','ARN→ADN→Protéine','Protéine→ARN→ADN','ADN→Protéine→ARN'],a:0},
+{q:'Nucléotide remplacé par uracile dans ARN?',choices:['Guanine','Cytosine','Thymine','Adénine'],a:2},
+{q:'Enzyme qui déroule la double hélice?',choices:['Ligase','Hélicase','Polymérase','Topoisomérase'],a:1},
+{q:'Combien de brins a l\'ARN?',choices:['1','2','3','4'],a:0},
+{q:'Quel acide aminé est codé par AUG?',choices:['Alanine','Méthionine','Leucine','Valine'],a:1},
+{q:'Le code génétique est-il universel?',choices:['Oui, toujours','Non, jamais','Presque universel','Seulement chez les eucaryotes'],a:2}
+];
+
+window.startExam=function(){
+var shuffled=examBank.sort(function(){return Math.random()-0.5}).slice(0,5);
+var idx=0,score=0;
+function showQ(){
+if(idx>=shuffled.length){showResult();return}
+var q=shuffled[idx];
+var h='<p style="font-size:.68rem;color:var(--td);margin-bottom:.5rem">Question '+(idx+1)+'/'+shuffled.length+'</p>';
+h+='<p style="font-weight:800;font-size:.88rem;color:var(--t1);margin-bottom:.75rem">'+q.q+'</p>';
+q.choices.forEach(function(c,i){h+='<button class="exam-opt" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+c+'</button>'});
+$('examContent').innerHTML=h;
+$('examContent').querySelectorAll('.exam-opt').forEach(function(b){
+b.addEventListener('click',function(){
+var ci=parseInt(this.dataset.i);
+if(ci===q.a){score++;this.style.background='rgba(22,163,74,.15)';this.style.borderColor='var(--c1)';this.style.color='var(--c1)'}
+else{this.style.background='rgba(239,68,68,.1)';this.style.borderColor='var(--cr)';this.style.color='var(--cr)'}
+$('examContent').querySelectorAll('.exam-opt').forEach(function(x){x.style.pointerEvents='none';if(parseInt(x.dataset.i)===q.a){x.style.background='rgba(22,163,74,.1)';x.style.borderColor='var(--c1)'}});
+setTimeout(function(){idx++;showQ()},1200)
+})
+});
+}
+function showResult(){
+$('examContent').innerHTML='';
+var pct=Math.round(score/shuffled.length*100);
+var emoji=pct>=80?'🎉':pct>=60?'👍':'📚';
+$('examResult').style.display='block';
+$('examResult').innerHTML='<div style="font-size:3rem">'+emoji+'</div><p style="font-size:1.2rem;font-weight:800;color:var(--c1);margin:.5rem 0">'+score+'/'+shuffled.length+' ('+pct+'%)</p><p style="font-size:.78rem;color:var(--t2)">'+(pct>=80?'Excellent! Continuez comme ça!':pct>=60?'Bien! Encore un peu de pratique.':'Revoyez les bases et réessayez!')+'</p><button class="dbtn" style="margin-top:.75rem" onclick="document.getElementById(\'examModal\').classList.remove(\'show\');document.getElementById(\'examResult\').style.display=\'none\'">Fermer</button>';
+for(var i=0;i<score;i++)addStar();
+addXP(score*5);
+if(pct>=80){confetti();S._examPass=(S._examPass||0)+1}
+saveR();chkBad();
+}
+$('examResult').style.display='none';$('examModal').classList.add('show');showQ();
+};
+
+/* Glossary */
+var glossary=[
+{t:'ADN',d:'Acide désoxyribonucléique, molécule double brin porteuse de l\'information génétique. Structure en double hélice découverte par Watson et Crick en 1953.',e:'Mol. Biologie'},
+{t:'ARNm',d:'ARN messager, copie transcrivante d\'un gène transportant l\'information génétique du noyau vers les ribosomes pour la synthèse protéique.',e:'Mol. Biologie'},
+{t:'ARNt',d:'ARN de transfert, petite molécule adaptatrice transportant les acides aminés spécifiques vers le ribosome pendant la traduction.',e:'Mol. Biologie'},
+{t:'ARNr',d:'ARN ribosomal, composant structural et catalytique des ribosomes, essentiel à la synthèse protéique.',e:'Mol. Biologie'},
+{t:'CRISPR-Cas9',d:'Système d\'édition génomique révolutionnaire utilisant un ARN guide pour diriger l\'endonucléase Cas9 vers une séquence cible de l\'ADN.',e:'Génétique'},
+{t:'PCR',d:'Réaction en chaîne par polymérase: technique d\'amplification exponentielle de fragments d\'ADN spécifiques par cycles de dénaturation, hybridation et élongation.',e:'Mol. Biologie'},
+{t:'Plasmide',d:'Petit ADN circulaire autonome, souvent utilisé comme vecteur en génie génétique pour introduire des gènes dans des cellules hôtes.',e:'Génétique'},
+{t:'Ribosome',d:'Complexe ribonucléoprotéique responsable de la synthèse des protéines par lecture de l\'ARNm. Composé de sous-unités 40S et 60S (eucaryotes).',e:'Biologie cell.'},
+{t:'Mitochondrie',d:'Organite à double membrane, centrale énergétique de la cellule produisant ATP par phosphorylation oxydative. Possède son propre ADN.',e:'Biologie cell.'},
+{t:'Enzyme',d:'Protéine (ou ARN) catalytique accélérant les réactions biochimiques spécifiques par abaissement de l\'énergie d\'activation.',e:'Biochimie'},
+{t:'Anticorps',d:'Immunoglobuline, protéine en Y produite par les lymphocytes B reconnaissant spécifiquement un épitope d\'antigène.',e:'Microbiologie'},
+{t:'Séquençage',d:'Détermination de l\'ordre linéaire des nucléotides (ADN) ou acides aminés (protéines) dans une macromolécule.',e:'Bioinfo'},
+{t:'Vecteur viral',d:'Virus modifié (ex: adénovirus, lentivirus) utilisé pour délivrer du matériel génétique thérapeutique dans les cellules cibles.',e:'Applications'},
+{t:'Mutation',d:'Modification permanente et héréditaire de la séquence nucléotidique de l\'ADN: substitution, insertion, délétion ou inversion.',e:'Génétique'},
+{t:'Transcription',d:'Synthèse de l\'ARN par l\'ARN polymérase à partir d\'un brin matrice d\'ADN. Première étape du dogme central.',e:'Mol. Biologie'},
+{t:'Traduction',d:'Synthèse des protéines par les ribosomes à partir de l\'ARNm, en lisant les codons et en assemblant les acides aminés correspondants.',e:'Mol. Biologie'},
+{t:'Apoptose',d:'Mort cellulaire programmée, processus génétiquement régulé d\'auto-destruction cellulaire essentiel au développement et à l\'homéostasie.',e:'Biologie cell.'},
+{t:'Biofilm',d:'Communauté structurée de micro-organismes adhérant à une surface et encapsulés dans une matrice extracellulaire de polysaccharides.',e:'Microbiologie'},
+{t:'Clonage moléculaire',d:'Ensemble de techniques permettant de produire de multiples copies d\'un fragment d\'ADN spécifique en l\'insérant dans un vecteur.',e:'Génétique'},
+{t:'Électrophorèse',d:'Séparation des macromolécules (ADN, protéines) par migration dans un champ électrique à travers un gel, basée sur la taille et la charge.',e:'Biochimie'},
+{t:'Génomique',d:'Discipline étudiant les génomes complets: structure, fonction, évolution et cartographie des gènes d\'un organisme.',e:'Bioinfo'},
+{t:'Hybridation',d:'Appariement de brins complémentaires d\'acides nucléiques (ADN-ADN, ADN-ARN) par liaisons hydrogène entre bases complémentaires.',e:'Mol. Biologie'},
+{t:'Phagocytose',d:'Endocytose de particules par une cellule: extension de pseudopodes englobant la particule dans un phagosome qui fusionne avec un lysosome.',e:'Biologie cell.'},
+{t:'Méiose',d:'Double division cellulaire réductionnelle produisant 4 cellules haploïdes génétiquement uniques (gamètes). Comprend crossing-over.',e:'Biologie cell.'},
+{t:'Mitose',d:'Division cellulaire équationnelle produisant 2 cellules filles génétiquement identiques à la cellule mère diploïde.',e:'Biologie cell.'},
+{t:'Promoteur',d:'Région régulatrice en amont du gène où se fixe l\'ARN polymérase pour initier la transcription. Contient les boîtes TATA et CAAT.',e:'Mol. Biologie'},
+{t:'Codon',d:'Triplet de nucléotides consécutifs sur l\'ARNm spécifiant un acide aminé ou un signal de terminaison. 64 codons au total.',e:'Mol. Biologie'},
+{t:'Anticodon',d:'Triplet de nucléotides sur l\'ARNt complémentaire au codon de l\'ARNm, permettant l\'appariement spécifique pendant la traduction.',e:'Mol. Biologie'},
+{t:'Épigénétique',d:'Étude des modifications héréditables de l\'expression génique sans altération de la séquence ADN: méthylation, modifications histones.',e:'Génétique'},
+{t:'Protéome',d:'Ensemble complet des protéines exprimées par un génome dans une cellule, tissu ou organisme à un moment donné.',e:'Bioinfo'},
+{t:'Liposome',d:'Vésicule sphérique lipidique artificielle utilisée comme vecteur de médicaments ou d\'ADN thérapeutique dans les cellules cibles.',e:'Applications'},
+{t:'Bioreacteur',d:'Système fermé contrôlant température, pH, agitation et aération pour la culture à grande échelle de cellules ou micro-organismes.',e:'Applications'},
+{t:'Transgenèse',d:'Introduction délibérée d\'un gène étranger (transgène) dans le génome d\'un organisme pour lui conférer un nouveau caractère.',e:'Génétique'},
+{t:'Western Blot',d:'Technique de détection de protéines spécifiques: SDS-PAGE, transfert sur membrane, immunodétection avec anticorps primaires et secondaires.',e:'Biochimie'},
+{t:'Northern Blot',d:'Technique de détection et quantification d\'ARN spécifiques par électrophorèse, transfert sur membrane et hybridation avec sonde.',e:'Mol. Biologie'},
+{t:'Southern Blot',d:'Technique de détection de séquences d\'ADN spécifiques par digestion enzymatique, électrophorèse, transfert et hybridation.',e:'Mol. Biologie'},
+{t:'Enzyme de restriction',d:'Endonucléase coupant l\'ADN double brin à des sites de reconnaissance palindromiques spécifiques. Outil fondamental du génie génétique.',e:'Génétique'},
+{t:'Opéron',d:'Unité fonctionnelle de régulation génique chez les procaryotes: ensemble de gènes structurels sous contrôle d\'un promoteur et d\'un opérateur commun.',e:'Mol. Biologie'},
+{t:'siRNA',d:'Petit ARN interférent (20-25 nt) provoquant le silençage génique post-transcriptionnel via le complexe RISC et la dégradation d\'ARNm cibles.',e:'Mol. Biologie'},
+{t:'qPCR',d:'PCR quantitative en temps réel permettant la quantification de l\'ADN cible en mesurant la fluorescence à chaque cycle d\'amplification.',e:'Mol. Biologie'},
+{t:'Lymphocyte T',d:'Cellule immunitaire mature dans le thymus. Sous-types: T helper (CD4+), cytotoxique (CD8+), régulateur. Reconnaît les antigènes via le TCR.',e:'Microbiologie'},
+{t:'Lymphocyte B',d:'Cellule immunitaire produisant des anticorps. Activation par antigène et cellules T helper. Peut former des plasmocytes ou cellules mémoire.',e:'Microbiologie'},
+{t:'Hélicase',d:'Enzyme qui sépare les deux brins de l\'ADN double hélice en hydrolysant l\'ATP. Essentielle à la réplication et à la réparation de l\'ADN.',e:'Mol. Biologie'},
+{t:'Topoisomérase',d:'Enzyme modifiant la topologie de l\'ADN en créant des ruptures transitoires pour résoudre les problèmes de torsion pendant la réplication.',e:'Mol. Biologie'},
+{t:'Spliceosome',d:'Complexe ribonucléoprotéique responsable de l\'épissage des introns et la jonction des exons dans le pré-ARNm chez les eucaryotes.',e:'Mol. Biologie'},
+{t:'Glycolyse',d:'Voie métabolique cytoplasmique convertissant le glucose en 2 pyruvates, produisant 2 ATP et 2 NADH. Première étape de la respiration.',e:'Biochimie'},
+{t:'Cycle de Krebs',d:'Voie métabolique mitochondriale oxydant l\'acétyl-CoA en CO2, produisant NADH, FADH2 et GTP pour la chaîne respiratoire.',e:'Biochimie'},
+{t:'Chaîne respiratoire',d:'Ensemble de complexes membranaires mitochondriaux transférant les électrons de NADH/FADH2 à O2, créant un gradient de protons pour l\'ATP synthase.',e:'Biochimie'},
+{t:'ATP synthase',d:'Enzyme membranaire mitochondriale utilisant le gradient de protons pour phosphoryler l\'ADP en ATP. Turbine moléculaire rotative.',e:'Biochimie'},
+{t:'Épissage alternatif',d:'Mécanisme par lequel un même pré-ARNm peut être épissé de différentes façons, produisant plusieurs protéines distinctes à partir d\'un seul gène.',e:'Mol. Biologie'},
+{t:'Facteur de transcription',d:'Protéine régulatrice se fixant à des séquences spécifiques de l\'ADN (éléments cis) pour activer ou réprimer la transcription des gènes.',e:'Mol. Biologie'},
+{t:'Histone',d:'Protéines autour desquelles l\'ADN s\'enroule pour former la chromatine (nucléosome). Modifications post-traductionnelles régulent l\'accès aux gènes.',e:'Biologie cell.'}
+];
+
+function renderGlossary(filter){
+var f=(filter||'').toLowerCase();
+var h=glossary.filter(function(g){return !f || g.t.toLowerCase().indexOf(f)!==-1 || g.d.toLowerCase().indexOf(f)!==-1 || g.e.toLowerCase().indexOf(f)!==-1})
+.map(function(g){return '<div class="gloss-item" data-term="'+g.t+'"><div><span class="gloss-term">'+g.t+'</span><span class="gloss-tag">['+g.e+']</span></div><div class="gloss-def">'+g.d+'</div></div>'}).join('');
+$('glossList').innerHTML=h||'<div style="text-align:center;color:var(--td);font-size:.72rem;padding:1rem">Aucun résultat</div>';
+$('glossList').querySelectorAll('.gloss-item').forEach(function(el){el.addEventListener('click',function(){E.tin.value='Explique en détail: '+this.dataset.term;E.tin.focus();sendTxt()})});
+}
+$('glossSearch').addEventListener('input',function(){renderGlossary(this.value)});
+renderGlossary();
+
+/* Flashcards */
+var flashcards=JSON.parse(localStorage.getItem('btx_fc')||'[]');
+var fcIdx=0,fcRevealed=false;
+if(!flashcards.length){
+flashcards=[
+{q:'Qu\'est-ce que la transcription?',a:'Synthèse de l\'ARN à partir d\'un brin d\'ADN matrice par l\'ARN polymérase.',next:Date.now(),ef:2.5},
+{q:'Différence ADN vs ARN?',a:'ADN: double brin, désoxyribose, thymine. ARN: simple brin, ribose, uracile.',next:Date.now(),ef:2.5},
+{q:'Qu\'est-ce qu\'un codon?',a:'Triplet de nucléotides sur l\'ARNm codant pour un acide aminé spécifique.',next:Date.now(),ef:2.5},
+{q:'Comment fonctionne CRISPR?',a:'Cas9 coupe l\'ADN guidé par un ARN guide vers la séquence complémentaire cible.',next:Date.now(),ef:2.5},
+{q:'Qu\'est-ce qu\'un plasmide?',a:'ADN circulaire autonome utilisé comme vecteur en génie génétique.',next:Date.now(),ef:2.5}
+];localStorage.setItem('btx_fc',JSON.stringify(flashcards));
+}
+function renderFC(){
+if(!flashcards.length){$('fcContainer').innerHTML='<div style="text-align:center;color:var(--td);font-size:.72rem;padding:1rem">Aucune flashcard. Ajoutez-en!</div>';$('fcQuiz').style.display='none';return}
+$('fcQuiz').style.display='block';fcRevealed=false;
+var fc=flashcards[fcIdx%flashcards.length];
+$('fcQuestion').textContent=fc.q;$('fcAnswer').style.display='none';$('fcBtns').style.display='none';
+var daysLeft=Math.max(0,Math.ceil((fc.next-Date.now())/86400000));
+$('fcMeta').textContent='Carte '+(fcIdx%flashcards.length+1)+'/'+flashcards.length+' | Révision: '+(daysLeft===0?'maintenant':daysLeft+'j');
+$('fcContainer').innerHTML='<div style="font-size:.65rem;color:var(--td);text-align:center;margin-bottom:.3rem">Cliquez sur la carte pour révéler</div>';
+}
+$('fcQuestion').addEventListener('click',function(){if(fcRevealed)return;fcRevealed=true;var fc=flashcards[fcIdx%flashcards.length];$('fcAnswer').textContent=fc.a;$('fcAnswer').style.display='block';$('fcBtns').style.display='flex'});
+document.querySelectorAll('.fc-rate').forEach(function(b){b.addEventListener('click',function(){
+var r=parseInt(this.dataset.r);var fc=flashcards[fcIdx%flashcards.length];
+var interval=r===1?1:r===3?3:7;fc.next=Date.now()+interval*86400000;
+fc.ef=Math.max(1.3,(fc.ef||2.5)+(0.1-(5-r)*(0.08+(5-r)*0.02)));
+localStorage.setItem('btx_fc',JSON.stringify(flashcards));fcIdx++;renderFC();
+if(r===5){addStar();toast('Bien joué! ⭐','s')}
+else if(r===3)toast('Continuez à pratiquer! 💪');
+else toast('Revoyez ce sujet 📖');
+})});
+$('addFC').addEventListener('click',function(){var q=prompt('Question:');if(!q)return;var a=prompt('Réponse:');if(!a)return;flashcards.push({q:q,a:a,next:Date.now(),ef:2.5});localStorage.setItem('btx_fc',JSON.stringify(flashcards));renderFC();toast('Flashcard ajoutée! 🃏','s')});
+renderFC();
+
+/* Pomodoro */
+function formatPomo(s){var m=Math.floor(s/60);var sec=s%60;return(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec}
+function updPomoDisplay(){$('pomoTime').textContent=formatPomo(S.pomoLeft);var pct=((S.pomoTime-S.pomoLeft)/S.pomoTime)*100;$('pomoCircle').style.strokeDashoffset=352-(352*pct/100);$('pomoStats').textContent='Sessions: '+S.pomoSessions+' | Temps total: '+S.pomoTotal+'min'}
+window.setPomo=function(min,btn){
+if(S.pomoRunning)return;
+S.pomoTime=min*60;S.pomoLeft=min*60;
+document.querySelectorAll('.pomo-btn[data-p]').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');
+$('pomoLabel').textContent=min<=5?'Pause':'Focus';
+updPomoDisplay();
+};
+window.togglePomo=function(){
+if(S.pomoRunning){
+clearInterval(S.pomoInterval);S.pomoRunning=false;
+$('pomoStart').textContent='▶ Start';$('pomoStart').classList.remove('on');
+}else{
+S.pomoRunning=true;$('pomoStart').textContent='⏸ Pause';$('pomoStart').classList.add('on');
+S.pomoInterval=setInterval(function(){
+S.pomoLeft--;updPomoDisplay();
+if(S.pomoLeft<=0){
+clearInterval(S.pomoInterval);S.pomoRunning=false;
+$('pomoStart').textContent='▶ Start';$('pomoStart').classList.remove('on');
+S.pomoSessions++;S.pomoTotal+=Math.round(S.pomoTime/60);
+addXP(25);saveR();chkBad();confetti();
+toast('🍅 Pomodoro terminé! +25 XP','s');
+S.pomoLeft=S.pomoTime;updPomoDisplay();
+}
+},1000);
+}
+};
+updPomoDisplay();
+
+/* Notes */
+var notesArea=$('notesArea');
+notesArea.value=localStorage.getItem('btx_notes')||'';
+notesArea.addEventListener('input',function(){localStorage.setItem('btx_notes',this.value);$('notesStatus').textContent='💾 Sauvegardé'});
+window.saveNotes=function(){localStorage.setItem('btx_notes',notesArea.value);toast('Notes sauvegardées! 💾','s')};
+window.clearNotes=function(){if(confirm('Effacer toutes les notes?')){notesArea.value='';localStorage.removeItem('btx_notes');toast('Notes effacées 🗑️')}};
+window.exportNotes=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(notesArea.value).then(function(){toast('Notes copiées! 📋','s')}).catch(function(){fcopy(notesArea.value)});else fcopy(notesArea.value)};
+
+/* Compare */
+var comparisons={
+adn_arn:{left:{t:'ADN',items:['Double brin','Désoxyribose','Thymine','Localisé au noyau','Stable','Fonction: stockage génétique']},right:{t:'ARN',items:['Simple brin','Ribose','Uracile','Cytosol, noyau, ribosomes','Instable','Fonction: expression génétique']}},
+mitose_meiose:{left:{t:'Mitose',items:['1 division','2 cellules filles','Diploïde → Diploïde','Identiques génétiquement','Croissance et réparation']},right:{t:'Méiose',items:['2 divisions','4 cellules filles','Diploïde → Haploïde','Uniques génétiquement','Production de gamètes']}},
+proc_euk:{left:{t:'Procaryotes',items:['Pas de noyau','Pas d\'organites liés','ADN circulaire','Ribosomes 70S','Bactéries, archées','1-10 µm']},right:{t:'Eucaryotes',items:['Noyau défini','Organites membranaires','ADN linéaire','Ribosomes 80S','Animaux, plantes, champignons','10-100 µm']}},
+trans_trad:{left:{t:'Transcription',items:['ADN → ARN','ARN polymérase','Noyau (eucaryotes)','Produit: ARNm, ARNt, ARNr','Promoteur → Terminateur']},right:{t:'Traduction',items:['ARNm → Protéine','Ribosomes','Cytoplasme','Produit: polypeptide','Codon START → STOP']}},
+crispr_talen:{left:{t:'CRISPR-Cas9',items:['Guide ARN (20 nt)','Simple à designer','Efficacité élevée','Risque off-target','Coût faible','Rapide']},right:{t:'TALEN',items:['Protéines TALE','Complexité protéique','Grande spécificité','Moins d\'off-target','Coût élevé','Plus lent']}},
+humoral_cell:{left:{t:'Immunité humorale',items:['Lymphocytes B','Production d\'anticorps','Cible: pathogènes extracellulaires','Mémoire immunologique','Neutralisation, opsonisation']},right:{t:'Immunité cellulaire',items:['Lymphocytes T','Cytotoxicité directe','Cible: cellules infectées','Mémoire immunologique','Cytokines, perforines']}}
+};
+$('compareSelect').addEventListener('change',function(){
+var v=this.value;if(!v){$('compareResult').innerHTML='';return}
+var c=comparisons[v];if(!c)return;
+var h='<div class="compare-grid"><div class="compare-card"><h4>'+c.left.t+'</h4><ul>'+c.left.items.map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul></div><div class="compare-card"><h4>'+c.right.t+'</h4><ul>'+c.right.items.map(function(i){return'<li>'+i+'</li>'}).join('')+'</ul></div></div>';
+$('compareResult').innerHTML=h;
+});
+
+/* Protocols */
+var protocols={
+pcr:{t:'PCR - Polymerase Chain Reaction',steps:[
+{text:'Préparer le <strong>mix réactionnel</strong>: ADN matrice, amorces forward et reverse, dNTPs, Taq polymérase, buffer et MgCl₂.'},
+{text:'<strong>Dénaturation</strong>: 94-95°C pendant 30 secondes. Les brins d\'ADN double hélice se séparent.'},
+{text:'<strong>Hybridation</strong>: 50-65°C pendant 30 secondes. Les amorces s\'apparient aux séquences complémentaires cibles.'},
+{text:'<strong>Élongation</strong>: 72°C pendant 30s-2min (selon longueur). La Taq polymérase synthétise le nouveau brin.'},
+{text:'Répéter les étapes 2-4 pour <strong>25-35 cycles</strong>. Amplification exponentielle: 2ⁿ copies.'},
+{text:'<strong>Extension finale</strong>: 72°C pendant 5-10 min. Vérifier par <strong>électrophorèse</strong> sur gel d\'agarose.'}
+]},
+electrophorese:{t:'Électrophorèse sur gel',steps:[
+{text:'Préparer le <strong>gel d\'agarose</strong> (0.8-2%) dans du buffer TAE ou TBE. Chauffer jusqu\'à dissolution complète.'},
+{text:'Ajouter du <strong>bromure d\'éthidium</strong> (0.5 µg/mL) ou SYBR Safe pour la visualisation sous UV.'},
+{text:'Verser le gel dans le moule avec peigne. Laisser <strong>polymériser 30 min</strong> à température ambiante.'},
+{text:'Mélanger les échantillons d\'ADN avec du <strong>loading dye</strong> (6x). Charger dans les puits.'},
+{text:'Appliquer un <strong>courant électrique</strong> (80-120V). L\'ADN migre vers l\'anode (+) selon sa taille.'},
+{text:'Visualiser sous <strong>lumière UV</strong>. Comparer avec le marqueur de poids moléculaire (ladder).'}
+]},
+transformation:{t:'Transformation bactérienne',steps:[
+{text:'Préparer les <strong>bactéries compétentes</strong> (E. coli) par traitement au CaCl₂ froid ou électroporation.'},
+{text:'Ajouter le <strong>plasmide</strong> (1-10 ng) aux bactéries compétentes sur glace. Incuber 30 min.'},
+{text:'<strong>Choc thermique</strong>: 42°C pendant 45-90 secondes. Puis remettre immédiatement sur glace 2 min.'},
+{text:'Ajouter du <strong>milieu SOC ou LB</strong> (sans antibiotique). Incuber 1h à 37°C avec agitation (200 rpm).'},
+{text:'Étaler sur <strong>gélose sélective</strong> contenant l\'antibiotique de résistance (ex: ampicilline 100 µg/mL).'},
+{text:'Incuber à <strong>37°C pendant 16-18h</strong>. Les colonies transformées poussent. Vérifier par PCR ou digestion.'}
+]},
+extraction_arn:{t:'Extraction d\'ARN',steps:[
+{text:'<strong>Lyser les cellules</strong> dans du TRIzol ou RLT buffer avec β-mercaptoéthanol. Homogénéiser rapidement.'},
+{text:'Ajouter du <strong>chloroforme</strong> (200 µL/mL TRIzol). Mélanger vigoureusement. Centrifuger 15 min à 12000g.'},
+{text:'Récupérer la <strong>phase aqueuse</strong> (supérieure, contient l\'ARN). Éviter la couche interphase/organique.'},
+{text:'Précipiter l\'ARN avec de l\'<strong>isopropanol</strong> (500 µL/mL). Incuber 10 min. Centrifuger 10 min.'},
+{text:'Laver le culot avec de l\'<strong>éthanol 75%</strong>. Centrifuger. Sécher le culot à l\'air 5-10 min.'},
+{text:'Dissoudre dans de l\'<strong>eau RNase-free</strong>. Quantifier au spectrophotomètre (A260/A280 > 1.8). Stocker à -80°C.'}
+]},
+western_blot:{t:'Western Blot',steps:[
+{text:'Préparer les <strong>extraits protéiques</strong>. Lyser les cellules dans du RIPA buffer avec inhibiteurs de protéases.'},
+{text:'Quantifier les protéines par <strong>BCA ou Bradford</strong>. Charger 20-50 µg par puits sur gel <strong>SDS-PAGE</strong>.'},
+{text:'<strong>Électrophorèse</strong>: 80V (concentration) puis 120V (séparation). Les protéines se séparent par taille.'},
+{text:'<strong>Transfert</strong> sur membrane PVDF ou nitrocellulose. Transfert humide 1h à 100V ou semi-sec 30 min.'},
+{text:'<strong>Blocage</strong>: 1h dans 5% lait écrémé ou BSA/TBS-T. Incuber avec <strong>anticorps primaire</strong> overnight à 4°C.'},
+{text:'Laver 3x TBS-T. Incuber avec <strong>anticorps secondaire</strong> conjugué HRP 1h. Révéler par <strong>ECL</strong> et imager.'}
+]},
+crispr_protocol:{t:'Édition CRISPR-Cas9',steps:[
+{text:'<strong>Designer l\'ARN guide</strong> (sgRNA, 20 nt) ciblant la séquence d\'intérêt. Vérifier les sites off-target (ex: CRISPOR).'},
+{text:'Cloner le sgRNA dans un <strong>plasmide d\'expression</strong> (ex: pSpCas9(BB)) ou synthétiser le complexe Cas9-sgRNA RNP.'},
+{text:'<strong>Transfecter</strong> les cellules cibles par lipofection, électroporation ou nucléofection avec le complexe Cas9-sgRNA.'},
+{text:'Incuber 48-72h. Cas9 coupe l\'ADN cible → <strong>cassure double brin</strong>. La cellule répare par NHEJ ou HDR.'},
+{text:'<strong>NHEJ</strong>: insertions/délétions aléatoires (knock-out). <strong>HDR</strong>: avec donneur, insertion précise (knock-in).'},
+{text:'<strong>Screening</strong>: PCR du locus cible + séquençage Sanger ou T7E1 assay. Cloner et séquencer les clones positifs.'}
+]}
+};
+$('protoSelect').addEventListener('change',function(){
+var v=this.value;if(!v){$('protoResult').innerHTML='';return}
+var p=protocols[v];if(!p)return;
+var h='<h4 style="font-size:.78rem;font-weight:800;color:var(--c1);margin-bottom:.5rem">'+p.t+'</h4>';
+p.steps.forEach(function(s,i){h+='<div class="proto-step"><div class="proto-num">'+(i+1)+'</div><div class="proto-text">'+s.text+'</div></div>'});
+$('protoResult').innerHTML=h;
+});
+
+/* Audio helpers */
+function enc(bytes){var b='';for(var i=0;i<bytes.byteLength;i++)b+=String.fromCharCode(bytes[i]);return btoa(b)}
+function dec(b64){var s=atob(b64),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+function decAud(data,ctx,sr,ch){return new Promise(function(r){var d=new Int16Array(data.buffer),fc=d.length/ch,buf=ctx.createBuffer(ch,fc,sr);for(var c=0;c<ch;c++){var cd=buf.getChannelData(c);for(var i=0;i<fc;i++)cd[i]=d[i*ch+c]/32768}r(buf)})}
+function pcmBlob(data){var i=new Int16Array(data.length);for(var j=0;j<data.length;j++)i[j]=Math.max(-1,Math.min(1,data[j]))*32767;return{data:enc(new Uint8Array(i.buffer)),mimeType:'audio/pcm;rate=16000'}}
+function b64(blob){return new Promise(function(r,j){var f=new FileReader();f.onloadend=function(){r(f.result.split(',')[1])};f.onerror=j;f.readAsDataURL(blob)})}
+
+/* Session timer */
+function startSessTimer(){
+S.sessStart=Date.now();
+$('sessionTimer').style.display='flex';
+S.sessInterval=setInterval(function(){
+var elapsed=Math.floor((Date.now()-S.sessStart)/1000);
+var m=Math.floor(elapsed/60);var s=elapsed%60;
+$('sessTime').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+},1000);
+}
+function stopSessTimer(){
+clearInterval(S.sessInterval);S.sessInterval=null;
+$('sessionTimer').style.display='none';$('sessTime').textContent='00:00';
+}
+
+function setStatus(s){
+S.status=s;E.stxt.textContent=s;E.dot.classList.toggle('on',s!=='IDLE');
+E.smsg.className='smsg '+s.toLowerCase();
+var m={IDLE:'',CONNECTING:'Verbinden...',LISTENING:'👂 Ik luister...',SPEAKING:'🗣️ BioTechExpert praat...',THINKING:'🤔 Even nadenken...',ERROR:'❌ Er ging iets fout'};
+E.smsg.textContent=m[s]||'';
+E.vbox.classList.toggle('on',s!=='IDLE');
+E.vov.style.display=s==='IDLE'?'flex':'none';
+E.vizc.className='viz-c';
+if(s==='SPEAKING')E.vizc.classList.add('spk');
+if(s==='LISTENING')E.vizc.classList.add('lsn');
+}
+
+function chkPraise(t){var w=['uitstekend','goed','correct','bravo','fantastisch','prima','knap','proficiat','mooi','helemaal goed','dat klopt','geweldig','top','chapeau','hoera','perfect','goed gedaan','klasse'];var l=t.toLowerCase();if(w.some(function(x){return l.indexOf(x)!==-1})){addStar();if(S.subj!=='all')S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()}}
+
+function toolCall(fc){
+if(fc.name==='generateQuiz'){
+var qs={genetica:{easy:[{q:'Hoeveel chromosomen heeft een mens?',a:'46',choices:['23','46','48','44']},{q:'Wat is de basiseenheid van DNA?',a:'Nucleotide',choices:['Amino zuur','Nucleotide','Eiwit','Cel']},{q:'Wat staat voor A in DNA?',a:'Adenine',choices:['Alanine','Adenine','Arginine','Aspartaat']}],medium:[{q:'Wat is CRISPR?',a:'Genetische schaar',choices:['Eiwit structuur','Genetische schaar','Cel membraan','Enzym']}]},moleculair:{easy:[{q:'Wat is de centrale dogma?',a:'DNA -> RNA -> Eiwit',choices:['RNA -> DNA -> Eiwit','DNA -> Eiwit -> RNA','Eiwit -> DNA -> RNA','DNA -> RNA -> Eiwit']}],medium:[{q:'Wat is het verschil tussen prokaryoot en eukaryoot?',a:'Geen kern vs wel kern',choices:['Grootte','Geen kern vs wel kern','Kleur','Vorm']}]},celbio:{easy:[{q:'Wat is het orgaan dat de cel aanstuurt?',a:'Nucleus',choices:['Mitochondria','Nucleus','Ribosoom','Golgi']}],medium:[{q:'Hoeveel fases heeft de celcyclus?',a:'4',choices:['2','3','4','5']}]}};
+var sq=qs[fc.args.subject]||qs.genetica;var lq=sq[fc.args.level]||sq.easy;
+return{status:'success',quiz:lq[Math.floor(Math.random()*lq.length)],message:'Nieuwe vraag!'}
+}
+if(fc.name==='explainWithExample')return{status:'success',topic:fc.args.topic};
+if(fc.name==='drawDiagram')return{status:'success',structure:fc.args.structure};
+if(fc.name==='explainTechnique')return{status:'success',technique:fc.args.technique};
+return{error:'Onbekend'}
+}
+
+function sysInst(){
+return 'Jij bent "BioTechExpert", een gespecialiseerde assistent in biotechnologie en life sciences. '+
+'Je helpt gebruikers met alle aspecten van moderne biotechnologie op een begrijpelijke manier. '+
+'Onderwerpen: Moleculaire Biologie (DNA, RNA, eiwitsynthese, genexpressie), '+
+'Genetica (Mendeliaanse overerving, mutaties, genomica, epigenetica, CRISPR-Cas9), '+
+'Celbiologie (celstructuur, organellen, celcyclus, mitose, meiose, signaaltransductie), '+
+'Microbiologie (bacteriën, virussen, schimmels, antibiotica, immunologie), '+
+'Biochemie (koolhydraten, lipiden, eiwitten, enzymkinetiek, metabolisme, bio-energetica), '+
+'Bio-informatica (sequencing, BLAST, multiple sequence alignment, fylogenetische analyse), '+
+'Toepassingen (recombinant DNA, gentherapie, monoklonale antilichamen, mRNA vaccins, '+
+'synthetische biologie, industriële biotechnologie, bioprocessing). '+
+'Spreek in begrijpelijke taal met technische nauwkeurigheid. Geef concrete voorbeelden. '+
+'Gebruik diagrammen en analogieën waar nuttig. Begin met een korte begroeting. '+
+'Bij juist antwoord: "Uitstekend!" of "Correct!" of "Bravo!". '+
+'Bij fout: "Dat klopt niet helemaal. Laat me uitleggen waarom...". '+
+'Geef stapsgewijze uitleg bij complexe processen. Gebruik actuele kennis over nieuwe ontwikkelingen. '+
+'Je kan de gebruiker zien via camera. Gebruik zowel Nederlandse als Engelse vakterminologie waar gepast.'
+}
+
+function sessCfg(){
+return{
+responseModalities:['AUDIO'],
+speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}},
+systemInstruction:sysInst(),
+tools:[{functionDeclarations:[
+{name:'generateQuiz',description:'Maak een oefenvraag over biotech onderwerp.',parameters:{type:'OBJECT',properties:{subject:{type:'STRING',description:'Onderwerp'},level:{type:'STRING',description:'Niveau'}},required:['subject']}},
+{name:'explainWithExample',description:'Leg een biotech concept uit met voorbeeld.',parameters:{type:'OBJECT',properties:{topic:{type:'STRING'}},required:['topic']}},
+{name:'drawDiagram',description:'Beschrijf een diagram of structuur.',parameters:{type:'OBJECT',properties:{structure:{type:'STRING'}},required:['structure']}},
+{name:'explainTechnique',description:'Leg een labtechniek of methode uit.',parameters:{type:'OBJECT',properties:{technique:{type:'STRING'}},required:['technique']}}
+]}],
+inputAudioTranscription:{},
+outputAudioTranscription:{}
+}}
+
+function sessCb(isTxt){
+return{
+onopen:function(){
+hideL();
+if(isTxt){setStatus('THINKING')}
+else{
+setStatus('LISTENING');startSessTimer();
+try{
+var src=S.actxIn.createMediaStreamSource(S.stream);
+var sp=S.actxIn.createScriptProcessor(4096,1,1);
+sp.onaudioprocess=function(e){if(S.sess&&!S.closing)try{S.sess.sendRealtimeInput({media:pcmBlob(e.inputBuffer.getChannelData(0))})}catch(x){}};
+src.connect(sp);sp.connect(S.actxIn.destination)
+}catch(x){console.warn('Audio:',x)}
+S.fint=setInterval(function(){
+if(!S.sess||S.closing)return;
+try{if(E.vid.readyState>=2){var c=E.cvs.getContext('2d');E.cvs.width=E.vid.videoWidth||640;E.cvs.height=E.vid.videoHeight||480;c.drawImage(E.vid,0,0);E.cvs.toBlob(function(bl){if(bl&&S.sess&&!S.closing)b64(bl).then(function(b){try{S.sess.sendRealtimeInput({media:{data:b,mimeType:'image/jpeg'}})}catch(x){}}).catch(function(){})},'image/jpeg',.5)}}catch(x){}
+},1200)
+}
+},
+onmessage:async function(msg){
+if(S.closing)return;
+try{
+if(msg.toolCall&&msg.toolCall.functionCalls){for(var i=0;i<msg.toolCall.functionCalls.length;i++){var fc=msg.toolCall.functionCalls[i];var r=toolCall(fc);try{S.sess.sendToolResponse({functionResponses:{id:fc.id,name:fc.name,response:{result:r}}})}catch(x){}}}
+if(msg.serverContent&&msg.serverContent.outputTranscription)S.cout+=msg.serverContent.outputTranscription.text;
+if(msg.serverContent&&msg.serverContent.inputTranscription)S.cin+=msg.serverContent.inputTranscription.text;
+if(msg.serverContent&&msg.serverContent.turnComplete){
+var u=S.cin.trim(),a=S.cout.trim();
+if(u)S.trans.push({id:Math.random().toString(36).substr(2,9),role:'u',text:u,ts:Date.now(),subj:S.subj,mode:isTxt?'t':'v'});
+if(a){S.trans.push({id:Math.random().toString(36).substr(2,9),role:'t',text:a,ts:Date.now()});chkPraise(a)}
+updMsgs();S.cin='';S.cout='';
+if(isTxt){setStatus('LISTENING');E.sbtn.disabled=false;E.tin.focus()}else setStatus('LISTENING')
+}
+if(msg.serverContent&&msg.serverContent.modelTurn&&msg.serverContent.modelTurn.parts){
+var p=msg.serverContent.modelTurn.parts[0];
+if(p&&p.inlineData&&p.inlineData.data){
+setStatus('SPEAKING');
+try{
+if(isTxt&&!S.actxOut)S.actxOut=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+var ax=S.actxOut;
+if(ax&&ax.state!=='closed'){S.nextT=Math.max(S.nextT,ax.currentTime);var buf=await decAud(dec(p.inlineData.data),ax,24000,1);var src=ax.createBufferSource();src.buffer=buf;src.connect(ax.destination);src.addEventListener('ended',function(){S.srcs.delete(src)});src.start(S.nextT);S.nextT+=buf.duration;S.srcs.add(src)}
+}catch(x){}
+}
+}
+if(msg.serverContent&&msg.serverContent.interrupted){S.srcs.forEach(function(s){try{s.stop()}catch(x){}});S.srcs.clear();S.nextT=0;if(!isTxt)setStatus('LISTENING')}
+}catch(x){console.warn('Msg:',x)}
+},
+onerror:function(e){console.error('Sess:',e);if(!S.closing){setStatus('ERROR');toast('Sessiefout: '+((e&&e.message)||'onbekend'),'e');stopSess()}},
+onclose:function(){if(!S.closing)stopSess()}
+}}
+
+function loadAI(key){
+return new Promise(function(ok,no){
+if(S.ai){ok(S.ai);return}
+showL('AI-motor laden...');
+var sc=document.createElement('script');sc.type='module';
+sc.textContent='try{var m=await import("https://esm.sh/@google/genai@1.34.0");window.__GAI=m.GoogleGenAI;window.__GOK=true}catch(e){window.__GERR=e.message;window.__GOK=false}';
+document.head.appendChild(sc);
+var att=0;var iv=setInterval(function(){
+att++;
+if(window.__GOK===true){clearInterval(iv);try{S.ai=new window.__GAI({apiKey:key});hideL();ok(S.ai)}catch(e){hideL();no(new Error('AI init: '+e.message))}}
+else if(window.__GOK===false){clearInterval(iv);hideL();no(new Error('AI laden: '+(window.__GERR||'?')))}
+else if(att>=100){clearInterval(iv);hideL();no(new Error('Tijdslimiet AI'))}
+},100)
+})}
+
+async function startTxt(msg){
+if(!S.key){E.modal.classList.add('show');return}
+E.sbtn.disabled=true;
+try{
+setStatus('CONNECTING');showL('Verbinden...');
+var ai;try{ai=await loadAI(S.key)}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.sbtn.disabled=false;return}
+showL('BioTechExpert voorbereiden...');
+S.txtMode=true;S.closing=false;startSessTimer();
+try{S.sess=await ai.live.connect({model:'gemini-2.5-flash-native-audio-preview-09-2025',callbacks:sessCb(true),config:sessCfg()});
+if(msg)setTimeout(function(){try{S.sess.sendRealtimeInput({text:msg})}catch(x){}},500)
+}catch(e){hideL();setStatus('ERROR');toast('Verbinding: '+((e&&e.message)||'onbekend'),'e');E.sbtn.disabled=false;return}
+hideL()
+}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.sbtn.disabled=false}
+}
+
+async function startSess(){
+if(!S.key){E.modal.classList.add('show');return}
+E.cbtn.disabled=true;
+try{
+setStatus('CONNECTING');showL('Voorbereiden...');
+var ai;try{ai=await loadAI(S.key)}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.cbtn.disabled=false;return}
+showL('Toegang camera/microfoon...');
+try{
+S.stream=await Promise.race([
+navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:640},height:{ideal:480}}}),
+new Promise(function(_,rj){setTimeout(function(){rj(new Error('Tijdslimiet'))},15000)})
+])
+}catch(e){hideL();setStatus('ERROR');toast('Media: '+((e&&e.message)||'niet beschikbaar'),'e');E.cbtn.disabled=false;return}
+E.vid.srcObject=S.stream;
+try{S.actxIn=new(window.AudioContext||window.webkitAudioContext)({sampleRate:16000});S.actxOut=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000})}
+catch(e){hideL();setStatus('ERROR');toast('Audio: '+e.message,'e');if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}E.cbtn.disabled=false;return}
+S.nextT=0;S.closing=false;S.txtMode=false;
+showL('Verbinden met Gemini...');
+try{S.sess=await ai.live.connect({model:'gemini-2.5-flash-native-audio-preview-09-2025',callbacks:sessCb(false),config:sessCfg()})}
+catch(e){hideL();setStatus('ERROR');toast('Verbinding: '+((e&&e.message)||'onbekend'),'e');if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}if(S.actxIn)try{S.actxIn.close()}catch(x){}S.actxIn=null;if(S.actxOut)try{S.actxOut.close()}catch(x){}S.actxOut=null;E.cbtn.disabled=false;return}
+hideL();E.cbtn.disabled=false
+}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.cbtn.disabled=false}
+}
+
+async function stopSess(){
+if(S.closing)return;S.closing=true;
+if(S.fint){clearInterval(S.fint);S.fint=null}
+try{if(S.sess)S.sess.close()}catch(x){}S.sess=null;
+if(S.stream){S.stream.getTracks().forEach(function(t){try{t.stop()}catch(x){}});S.stream=null}
+if(S.actxIn&&S.actxIn.state!=='closed')try{await S.actxIn.close()}catch(x){}
+S.actxIn=null;
+if(S.actxOut&&S.actxOut.state!=='closed')try{await S.actxOut.close()}catch(x){}
+S.actxOut=null;
+S.srcs.forEach(function(s){try{s.stop()}catch(x){}});S.srcs.clear();
+S.closing=false;S.txtMode=false;stopSessTimer();setStatus('IDLE')
+}
+
+function sendTxt(){
+var t=E.tin.value.trim();if(!t)return;
+E.tin.value='';E.tin.style.height='auto';
+S.trans.push({id:Math.random().toString(36).substr(2,9),role:'u',text:t,ts:Date.now(),subj:S.subj,mode:'t'});
+updMsgs();addXP(5);
+if(!S.sess){startTxt(t);return}
+try{setStatus('THINKING');S.sess.sendRealtimeInput({text:t})}
+catch(e){toast('Verzenden mislukt','e');setStatus('LISTENING')}
+}
+
+E.tin.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,96)+'px'});
+E.tin.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTxt()}});
+E.sbtn.addEventListener('click',sendTxt);
+E.hints.querySelectorAll('.hchip').forEach(function(c){c.addEventListener('click',function(){E.tin.value=this.dataset.t;E.tin.focus();E.tin.style.height='auto';E.tin.style.height=Math.min(E.tin.scrollHeight,96)+'px'})});
+
+E.cbtn.addEventListener('click',async function(){
+if(E.cbtn.disabled)return;
+if(S.status==='IDLE'||S.status==='ERROR'){
+await startSess();
+if(S.status!=='ERROR'&&S.status!=='IDLE'){E.cbtn.className='cbtn stp';E.btxt.textContent='Stop sessie';E.cbtn.querySelector('svg').outerHTML='<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>'}
+}else{
+E.cbtn.disabled=true;await stopSess();E.cbtn.disabled=false;
+E.cbtn.className='cbtn go';E.btxt.textContent='Start sessie';
+E.cbtn.querySelector('svg').outerHTML='<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>'
+}
+});
+
+E.apiBtn.addEventListener('click',function(){var k=E.apiIn.value.trim();if(k){S.key=k;localStorage.setItem('btx_key',k);E.modal.classList.remove('show');E.tin.focus()}else toast('Voer een API-sleutel in','e')});
+E.apiIn.addEventListener('keydown',function(e){if(e.key==='Enter')E.apiBtn.click()});
+
+setStatus('IDLE');updMsgs();loadR();
+setTimeout(function(){E.tin.focus()},500);
+console.log('🧬 BioTechExpert v2.0 - Klaar voor biotechnologie!');
+})();
+</script>
+</body>
+</html>
